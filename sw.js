@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ticket-splitter-v2';
+const CACHE_NAME = 'ticket-splitter-v3';
 const ASSETS = [
   './',
   './index.html',

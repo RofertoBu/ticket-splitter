@@ -6,18 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ticket Splitter" />
-  <meta name="theme-color" content="#0d0f1a" />
-  <title>Ticket Splitter — Divide tu cuenta</title>
+  <meta name="theme-color" content="#ebe6da" />
+  <title>Ticket Splitter</title>
 
-  <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="icon" type="image/png" href="icon-192.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     *,
@@ -30,413 +26,350 @@
     }
 
     :root {
-      --bg: #0d0f1a;
-      --surface: rgba(255, 255, 255, 0.05);
-      --surface2: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.1);
-      --accent: #7c6dfa;
-      --accent2: #a78bfa;
-      --accent-glow: rgba(124, 109, 250, 0.35);
-      --text: #f0f0f8;
-      --muted: #8a8aaa;
-      --success: #34d399;
-      --warning: #fbbf24;
-      --danger: #f87171;
-      --radius: 18px;
-      --radius-sm: 12px;
+      --bg: #ebe6da;
+      --paper: #fffdf8;
+      --paper-2: #f5f1e7;
+      --ink: #1a1a1a;
+      --ink-2: #3d3a34;
+      --muted: #7a7468;
+      --rule: #e0d9c9;
+      --rule-strong: #bfb6a3;
+      --accent: #c8402a;
+      --ok: #2f7d4f;
+      --warn: #a86b12;
+      --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --r: 4px;
     }
 
+    html { background: var(--bg); }
+
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--ink);
       background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: max(16px, env(safe-area-inset-top)) 14px max(40px, calc(30px + env(safe-area-inset-bottom)));
-      background-image:
-        radial-gradient(ellipse 60% 40% at 20% 10%, rgba(124, 109, 250, 0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(167, 139, 250, 0.12) 0%, transparent 70%);
+      padding: max(14px, env(safe-area-inset-top)) 12px max(32px, calc(24px + env(safe-area-inset-bottom)));
       touch-action: manipulation;
     }
 
-    /* ── Header ── */
-    header {
+    button { font-family: inherit; color: inherit; }
+    svg.ic { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── Top bar ── */
+    .topbar {
       width: 100%;
-      max-width: 680px;
-      position: relative;
-      margin-bottom: 24px;
-      padding-top: 8px;
-    }
-
-    .header-content {
-      position: relative;
+      max-width: 560px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      min-height: 52px;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 4px 0 14px;
     }
 
-    .header-titles {
-      text-align: center;
-      padding: 0 44px;
+    .brand h1 {
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
-    header h1 {
-      font-size: clamp(1.6rem, 5.5vw, 2.4rem);
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--accent2), #e879f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -0.5px;
-    }
-
-    header p {
+    .brand p {
       color: var(--muted);
-      margin-top: 4px;
-      font-size: 0.92rem;
+      font-size: 0.82rem;
+      margin-top: 1px;
     }
 
-    .header-settings-btn {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      width: 42px;
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r);
       cursor: pointer;
-      font-size: 1.25rem;
-      color: var(--text);
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
-    .header-settings-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-50%) rotate(30deg) scale(1.08);
-    }
+    .icon-btn:active { background: var(--paper-2); }
 
-    .header-settings-btn:active {
-      transform: translateY(-50%) scale(0.92);
-    }
-
-    .settings-btn-badge {
+    .settings-dot {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: 12px;
-      height: 12px;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #ef4444;
-      border: 2px solid var(--bg);
+      background: var(--accent);
     }
 
-    .settings-btn-badge.configured {
-      background: #2ecc71;
-    }
+    .settings-dot.configured { display: none; }
 
     /* ── Step indicator ── */
     .steps {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 24px;
-    }
-
-    .step-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--border);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .step-dot.active {
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-      transform: scale(1.35);
-    }
-
-    .step-dot.done {
-      background: var(--success);
-    }
-
-    /* ── Card ── */
-    .card {
       width: 100%;
-      max-width: 680px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-      animation: fadeSlide 0.35s ease forwards;
+      max-width: 560px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
 
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
+    .steps i { font-style: normal; opacity: 0.5; align-self: center; }
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .steps button {
+      background: none;
+      border: none;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+      padding: 6px 1px;
+      cursor: pointer;
     }
+
+    .steps button.reachable { text-decoration: underline dotted; text-underline-offset: 3px; }
+    .steps button:disabled { cursor: default; opacity: 0.45; }
+    .steps .done { color: var(--ink-2); }
+    .steps .active { color: var(--accent); font-weight: 700; }
+
+    /* ── Receipt sheet ── */
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      filter: drop-shadow(0 1px 1px rgba(60, 50, 30, 0.14)) drop-shadow(0 8px 16px rgba(60, 50, 30, 0.08));
+    }
+
+    .card {
+      --s: 12px;
+      background: var(--paper);
+      padding: 30px 18px 32px;
+      -webkit-mask:
+        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--s) 51% repeat-x,
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--s) 51% repeat-x;
+      mask:
+        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--s) 51% repeat-x,
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--s) 51% repeat-x;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
     .card-title {
-      font-size: 1.3rem;
+      font-family: var(--mono);
+      font-size: 0.95rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .card-subtitle {
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 20px;
-      line-height: 1.4;
+      font-size: 0.86rem;
+      margin: 4px 0 18px;
     }
 
-    /* ── Upload choices (Camera vs Gallery) ── */
+    .dash { border: 0; border-top: 1px dashed var(--rule-strong); margin: 18px 0; }
+
+    /* ── Resume last ticket ── */
+    .resume {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px dashed var(--ink-2);
+      border-radius: var(--r);
+      margin-bottom: 22px;
+      background: var(--paper-2);
+    }
+
+    .resume img {
+      width: 46px;
+      height: 60px;
+      object-fit: cover;
+      border: 1px solid var(--rule-strong);
+      flex-shrink: 0;
+      background: var(--paper);
+    }
+
+    .resume-info { flex: 1; min-width: 0; }
+
+    .resume-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .resume-date { font-size: 0.86rem; font-weight: 600; margin-top: 2px; }
+    .resume-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+    .resume-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+    }
+
+    /* ── Upload ── */
     .upload-options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
     }
 
     .upload-choice-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 22px 14px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
+      gap: 6px;
+      padding: 20px 10px 16px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r);
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      text-align: center;
       user-select: none;
     }
 
-    .upload-choice-btn:hover {
-      border-color: var(--accent);
-      background: rgba(124, 109, 250, 0.12);
-      transform: translateY(-2px);
-    }
+    .upload-choice-btn svg { width: 28px; height: 28px; }
+    .upload-choice-btn:hover { border-color: var(--ink); }
+    .upload-choice-btn:active { background: var(--paper-2); }
+    .upload-choice-title { font-size: 0.95rem; font-weight: 600; }
+    .upload-choice-sub { font-size: 0.76rem; color: var(--muted); }
 
-    .upload-choice-btn:active {
-      transform: scale(0.97);
-    }
-
-    .upload-choice-icon {
-      font-size: 2.3rem;
-      margin-bottom: 8px;
-    }
-
-    .upload-choice-title {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .upload-choice-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    /* ── Drag & Drop zone ── */
-    .upload-drop-hint {
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
+    .drop-zone {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--r);
       text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
       cursor: pointer;
-      color: var(--muted);
-      font-size: 0.84rem;
-      transition: all 0.2s ease;
-      background: rgba(255, 255, 255, 0.02);
-      margin-bottom: 8px;
     }
 
-    .upload-drop-hint:hover,
-    .upload-drop-hint.drag-over {
-      border-color: var(--accent);
-      background: rgba(124, 109, 250, 0.08);
-      color: var(--text);
-    }
+    .drop-zone:hover,
+    .drop-zone.drag-over { border-color: var(--ink); color: var(--ink); }
 
-    #preview-wrap {
-      margin-top: 16px;
-      display: none;
-      text-align: center;
-    }
+    @media (hover: none) { .drop-zone { display: none; } }
+
+    #preview-wrap { margin-top: 14px; display: none; }
 
     #preview-wrap img {
       width: 100%;
-      max-height: 280px;
+      max-height: 260px;
       object-fit: contain;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: #05060a;
+      border: 1px solid var(--rule);
+      background: var(--paper-2);
     }
 
     .preview-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 8px;
-      font-size: 0.82rem;
+      margin-top: 6px;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .btn-link {
       background: none;
       border: none;
-      color: var(--accent2);
+      color: var(--ink-2);
       font-size: 0.82rem;
-      cursor: pointer;
       text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 4px 2px;
     }
 
-    /* ── Input fields ── */
+    /* ── Inputs ── */
     label.field-label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 6px;
-      margin-top: 18px;
-    }
-
-    .api-key-wrap {
-      position: relative;
+      letter-spacing: 0.08em;
+      margin: 16px 0 6px;
     }
 
     input[type="text"],
     input[type="password"],
-    input[type="number"] {
+    input[type="number"],
+    select.form-select {
       width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 16px; /* Prevents mobile browser zoom */
-      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      padding: 11px 12px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus,
-    input[type="password"]:focus,
-    input[type="number"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(124, 109, 250, 0.2);
+    input:focus,
+    select.form-select:focus { border-color: var(--ink); }
+
+    input[type="number"] { -moz-appearance: textfield; }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    select.form-select {
+      font-size: 0.9rem;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 16px;
     }
+
+    .api-key-wrap { position: relative; }
+    .api-key-wrap input { padding-right: 70px; }
 
     .btn-toggle-eye {
       position: absolute;
-      right: 12px;
+      right: 8px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 0.78rem;
       cursor: pointer;
-      padding: 4px;
+      padding: 4px 6px;
     }
 
-    select.form-select {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 0.88rem;
-      padding: 11px 12px;
-      outline: none;
-      cursor: pointer;
-      transition: border-color 0.2s;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c6dfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      background-size: 16px;
-      padding-right: 36px;
-    }
-
-    select.form-select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(124, 109, 250, 0.2);
-    }
-
-    select.form-select option {
-      background: #141724;
-      color: #fff;
-    }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
 
     .adv-details {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      transition: border-color 0.2s;
+      border: 1px solid var(--rule);
+      border-radius: var(--r);
+      padding: 10px 12px;
+      margin: 16px 0 20px;
     }
 
-    .adv-details[open] {
-      border-color: rgba(124, 109, 250, 0.4);
-    }
-
-    .adv-details summary {
-      outline: none;
-      font-size: 0.8rem;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 500;
-    }
-
-    .adv-details summary:hover {
-      color: var(--text);
-    }
-
-    .fallback-notice {
-      background: rgba(124, 109, 250, 0.12);
-      border: 1px solid rgba(124, 109, 250, 0.35);
-      color: var(--accent2);
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-      line-height: 1.4;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .adv-details summary { font-size: 0.84rem; color: var(--ink-2); cursor: pointer; }
 
     /* ── Buttons ── */
     .btn {
@@ -444,1386 +377,862 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 24px;
-      border-radius: var(--radius-sm);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 1rem;
+      padding: 13px 20px;
+      border-radius: var(--r);
+      border: 1px solid transparent;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      border: none;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       user-select: none;
+      white-space: nowrap;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #9f6ef5);
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(124, 109, 250, 0.4);
-    }
+    .btn-primary { background: var(--ink); color: var(--paper); }
+    .btn-primary:active { opacity: 0.85; }
+    .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(124, 109, 250, 0.55);
-    }
+    .btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--rule-strong); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-ghost:active { background: var(--paper-2); }
 
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
+    .btn-whatsapp { background: #1f7a4d; color: #fff; }
+    .btn-whatsapp:active { opacity: 0.88; }
 
-    .btn-primary:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
+    .btn-danger { background: var(--accent); color: #fff; }
 
-    .btn-ghost {
-      background: var(--surface2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .btn-ghost:active {
-      transform: scale(0.98);
-    }
-
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
-    }
-
-    .btn-whatsapp:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.5);
-    }
-
-    .btn-whatsapp:active {
-      transform: scale(0.98);
-    }
-
-    .btn-danger-sm {
-      background: none;
-      border: none;
-      color: var(--danger);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 6px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.2s;
-    }
-
-    .btn-danger-sm:hover {
-      opacity: 0.7;
-    }
+    .btn-sm { padding: 8px 14px; font-size: 0.86rem; }
+    .btn-block { width: 100%; }
 
     .btn-row {
       display: flex;
-      gap: 12px;
-      justify-content: flex-end;
-      margin-top: 24px;
-      flex-wrap: wrap;
-    }
-
-    /* ── Spinner ── */
-    .spinner-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 48px 16px;
-      gap: 18px;
-    }
-
-    .spinner {
-      width: 52px;
-      height: 52px;
-      border: 3.5px solid var(--border);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .spinner-text {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 500;
-      text-align: center;
-    }
-
-    /* ── STEP 1: Review items & Live Total ── */
-    .step-total-bar {
-      background: linear-gradient(135deg, rgba(124, 109, 250, 0.2), rgba(167, 139, 250, 0.12));
-      border: 1px solid rgba(124, 109, 250, 0.35);
-      border-radius: var(--radius-sm);
-      padding: 16px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .step-total-info {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .step-total-info .label {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .step-total-info .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .step-total-amount {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--accent2);
-    }
-
-    .items-list {
-      display: flex;
-      flex-direction: column;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-top: 24px;
     }
 
-    .item-row {
+    .btn-row .btn-primary { flex: 1; }
+
+    .btn-add {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      transition: border-color 0.2s;
-    }
-
-    .item-row:focus-within {
-      border-color: rgba(124, 109, 250, 0.5);
-    }
-
-    .item-qty-wrap {
-      display: flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px 4px;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .item-qty-input {
-      width: 36px !important;
-      background: transparent !important;
-      border: none !important;
-      color: var(--accent2) !important;
-      font-weight: 700 !important;
-      font-size: 15px !important;
-      text-align: center !important;
-      padding: 4px 0 !important;
-      box-shadow: none !important;
-      -moz-appearance: textfield;
-    }
-
-    .item-qty-input::-webkit-outer-spin-button,
-    .item-qty-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .item-qty-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 600;
-      padding-right: 2px;
-    }
-
-    .item-name-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .item-row .item-name {
-      background: transparent;
-      border: none;
-      padding: 4px 6px;
-      font-size: 16px;
-      box-shadow: none !important;
-    }
-
-    .unit-calc-hint {
-      font-size: 0.72rem;
-      color: var(--muted);
-      padding-left: 6px;
-      display: none;
-    }
-
-    .item-price-wrap {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .item-price-prefix {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-
-    .item-row .item-price-input {
-      width: 78px !important;
-      background: transparent !important;
-      border: none !important;
-      padding: 4px 2px !important;
-      font-size: 16px !important;
-      text-align: right !important;
-      color: var(--accent2) !important;
-      font-weight: 700 !important;
-      box-shadow: none !important;
-      -moz-appearance: textfield;
-    }
-
-    .item-row .item-price-input::-webkit-outer-spin-button,
-    .item-row .item-price-input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    .add-row-btn {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--accent2);
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: rgba(124, 109, 250, 0.06);
-      border: 1px dashed rgba(124, 109, 250, 0.4);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      width: 100%;
       justify-content: center;
-      transition: all 0.2s;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 12px;
+      background: transparent;
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--r);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
     }
 
-    .step1-actions-grid {
+    .btn-add:hover { border-color: var(--ink); color: var(--ink); }
+
+    .actions-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-      margin-bottom: 8px;
-    }
-
-    .add-ticket-btn {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: #fff;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: linear-gradient(135deg, rgba(124, 109, 250, 0.3), rgba(232, 121, 249, 0.3));
-      border: 1px solid rgba(124, 109, 250, 0.55);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
-      width: 100%;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-
-    .add-ticket-btn:hover {
-      background: linear-gradient(135deg, rgba(124, 109, 250, 0.45), rgba(232, 121, 249, 0.45));
-      border-color: var(--accent2);
-      transform: translateY(-1px);
-    }
-
-    /* ── STEP 2: Participants ── */
-    .participants-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .participant-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .participant-row input {
-      flex: 1;
-    }
-
-    .p-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    /* ── Personas Frecuentes Guardadas ── */
-    .frequent-p-wrap {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .frequent-p-title {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-
-    .frequent-p-chips {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      margin-top: 12px;
     }
 
-    .frequent-chip-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      user-select: none;
-    }
-
-    .frequent-chip-btn:hover {
-      background: rgba(124, 109, 250, 0.2);
-      border-color: var(--accent);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .frequent-chip-btn:active {
-      transform: scale(0.96);
-    }
-
-    /* ── STEP 3: Assign Header & View Switch ── */
-    .step3-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .view-switch-wrap {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .view-switch-btn {
-      background: transparent;
+    .btn-x {
+      background: none;
       border: none;
       color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 7px;
+      font-size: 1.25rem;
+      line-height: 1;
+      width: 32px;
+      height: 32px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      user-select: none;
+      flex-shrink: 0;
     }
 
-    .view-switch-btn.active {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(124, 109, 250, 0.4);
-    }
+    .btn-x:hover { color: var(--accent); }
 
-    /* ── Modo Tarjetas (Mobile-First, Cero Scroll Lateral) ── */
-    .assign-cards-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .assign-card-item {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      transition: border-color 0.2s ease;
-    }
-
-    .assign-card-item:hover {
-      border-color: rgba(124, 109, 250, 0.4);
-    }
-
-    .assign-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .assign-card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-
-    .assign-card-price {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--accent2);
-      white-space: nowrap;
-    }
-
-    .assign-card-subbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .assign-card-sub-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-quick-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-quick-chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 6px;
-      font-size: 0.72rem;
+    .btn-mini {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r);
+      font-size: 0.74rem;
       font-weight: 600;
       padding: 4px 8px;
       cursor: pointer;
-      transition: all 0.15s;
+      color: var(--ink-2);
     }
 
-    .btn-quick-chip:hover {
-      color: var(--text);
-      border-color: var(--accent);
+    .btn-mini:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* ── Loading ── */
+    .loader { padding: 50px 8px; text-align: center; }
+
+    .loader-bar {
+      height: 2px;
+      background: var(--rule);
+      overflow: hidden;
+      margin: 0 auto 18px;
+      max-width: 220px;
     }
 
-    /* Chips de personas (Modo Partes Iguales) */
-    .person-chips-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+    .loader-bar span {
+      display: block;
+      width: 35%;
+      height: 100%;
+      background: var(--ink);
+      animation: slide 1.1s ease-in-out infinite;
     }
 
-    .person-chip-btn {
-      display: inline-flex;
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+
+    #spinner-text { font-family: var(--mono); font-size: 0.82rem; color: var(--ink-2); }
+
+    /* ── Step 1: Items ── */
+    .list-head,
+    .item-row {
+      display: grid;
+      grid-template-columns: 46px 1fr 86px 32px;
+      gap: 6px;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px 6px 8px;
+    }
+
+    .list-head {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      user-select: none;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--ink);
     }
 
-    .person-chip-btn:active {
-      transform: scale(0.96);
+    .list-head span:nth-child(3) { text-align: right; }
+
+    .item-row {
+      padding: 5px 0;
+      border-bottom: 1px dotted var(--rule-strong);
     }
 
-    .person-chip-btn.selected {
-      background: rgba(124, 109, 250, 0.18);
-      border-color: var(--accent);
-      color: var(--text);
-      box-shadow: 0 2px 10px rgba(124, 109, 250, 0.25);
+    .item-row input {
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      padding: 7px 4px !important;
     }
 
-    .p-badge-mini {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .item-row input:focus { border-color: var(--ink) !important; background: var(--paper) !important; }
+
+    .item-qty-input { font-family: var(--mono) !important; text-align: center; border-color: var(--rule) !important; }
+    .item-price-input { font-family: var(--mono) !important; text-align: right; font-weight: 600; }
+    .item-name-wrap { min-width: 0; }
+
+    .unit-calc-hint {
+      display: none;
+      font-family: var(--mono);
       font-size: 0.7rem;
+      color: var(--muted);
+      padding-left: 5px;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 3px double var(--ink);
+      margin-top: 18px;
+      padding-top: 10px;
+      font-family: var(--mono);
+    }
+
+    .total-line .label { font-weight: 700; letter-spacing: 0.12em; font-size: 0.9rem; }
+    .total-line .amount { font-weight: 700; font-size: 1.35rem; }
+
+    .total-hint { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Notices ── */
+    .error-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: #fbece7;
+      color: #8a2a1a;
+      font-size: 0.86rem;
+    }
+
+    .notice {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--warn);
+      background: #faf1df;
+      color: #6b4a10;
+      font-size: 0.84rem;
+    }
+
+    /* ── Participants ── */
+    .participants-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+
+    .participant-row { display: flex; align-items: center; gap: 8px; }
+    .participant-row input { flex: 1; }
+
+    .p-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       font-weight: 700;
       flex-shrink: 0;
     }
 
-    .chip-check-icon {
-      font-size: 0.85rem;
-      color: var(--accent2);
-      font-weight: 800;
-      margin-left: 2px;
+    .p-badge.mini { width: 22px; height: 22px; font-size: 0.6rem; border-width: 1px; }
+
+    .c0 { color: #3b5b7a; }
+    .c1 { color: #5d6b2f; }
+    .c2 { color: #a4462a; }
+    .c3 { color: #6b3f6e; }
+    .c4 { color: #2f6f6a; }
+    .c5 { color: #9a6a12; }
+
+    .frequent-p-wrap { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--rule-strong); }
+
+    .frequent-p-title {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
 
-    /* Lista vertical de unidades (Modo Por Unidades) */
-    .person-units-container {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
+    .frequent-p-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .frequent-chip-btn {
+      background: var(--paper);
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--r);
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
     }
 
-    .person-unit-item {
+    .frequent-chip-btn:hover { border-color: var(--ink); border-style: solid; }
+
+    /* ── Step 3: Assign ── */
+    .title-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 6px 10px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 8px;
-    }
-
-    .person-unit-identity {
-      display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
     }
 
-    /* ── STEP 3: Assign step table ── */
-    .assign-table-wrap {
-      overflow-x: auto;
-      margin-top: 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: rgba(10, 12, 22, 0.6);
-      -webkit-overflow-scrolling: touch;
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r);
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .assign-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      min-width: 480px;
-    }
-
-    .assign-table th {
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
+    .seg button {
+      background: var(--paper);
+      border: none;
+      border-right: 1px solid var(--rule-strong);
+      padding: 5px 9px;
       font-size: 0.74rem;
-      letter-spacing: 0.5px;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(18, 21, 38, 0.95);
-      text-align: left;
-    }
-
-    .assign-table th.center {
-      text-align: center;
-    }
-
-    .assign-table td {
-      padding: 12px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      vertical-align: middle;
-    }
-
-    .assign-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Sticky columns for smooth horizontal mobile swiping */
-    .assign-table th.col-item,
-    .assign-table td.col-item {
-      position: sticky;
-      left: 0;
-      background: #111425;
-      z-index: 2;
-      min-width: 175px;
-      max-width: 210px;
-      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.3);
-    }
-
-    .item-title-text {
       font-weight: 600;
-      color: var(--text);
-      word-break: break-word;
-      line-height: 1.3;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    .item-meta-bar {
+    .seg button:last-child { border-right: none; }
+    .seg button.on { background: var(--ink); color: var(--paper); }
+
+    .assign-item { padding: 16px 0; border-bottom: 1px dashed var(--rule-strong); }
+    .assign-item:first-child { padding-top: 4px; }
+    .assign-item:last-child { border-bottom: none; }
+
+    .ai-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .ai-name { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+    .ai-price { font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+    .ai-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    .ai-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-top: 4px;
+      gap: 6px 8px;
+      margin-top: 10px;
     }
 
-    .badge-units {
-      font-size: 0.72rem;
-      color: var(--accent2);
-      font-weight: 600;
-    }
+    .ai-quick { margin-left: auto; display: flex; gap: 6px; }
 
-    /* Mode toggle: Equal split vs Units */
-    .btn-mode-toggle {
-      background: rgba(124, 109, 250, 0.15);
-      border: 1px solid rgba(124, 109, 250, 0.35);
-      color: var(--accent2);
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 7px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .btn-mode-toggle:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-mode-toggle.mode-equal {
-      background: rgba(52, 211, 153, 0.18);
-      border-color: rgba(52, 211, 153, 0.4);
-      color: #34d399;
-    }
-
-    .btn-mode-toggle.mode-equal:hover {
-      background: #34d399;
-      color: #0b2210;
-    }
-
-    .assign-status-pill {
-      font-size: 0.7rem;
+    .pill {
+      font-family: var(--mono);
+      font-size: 0.66rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       padding: 2px 6px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 4px;
-    }
-
-    .assign-status-pill.status-ok {
-      background: rgba(52, 211, 153, 0.2);
-      color: #34d399;
-    }
-
-    .assign-status-pill.status-warn {
-      background: rgba(251, 191, 36, 0.2);
-      color: #fbbf24;
-    }
-
-    .assign-status-pill.status-err {
-      background: rgba(248, 113, 113, 0.2);
-      color: #f87171;
-    }
-
-    .col-price {
-      color: var(--accent2);
-      font-weight: 700;
+      border: 1px solid currentColor;
+      border-radius: 2px;
       white-space: nowrap;
-      text-align: right;
     }
 
-    .check-cell {
-      text-align: center;
-      min-width: 90px;
-    }
+    .pill.ok { color: var(--ok); }
+    .pill.warn { color: var(--warn); }
+    .pill.err { color: var(--accent); }
 
-    .custom-cb {
-      width: 22px;
-      height: 22px;
-      cursor: pointer;
-      accent-color: var(--accent);
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
-    /* Stepper for items with qty > 1 */
-    .qty-stepper {
+    .pchip {
       display: inline-flex;
       align-items: center;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      vertical-align: middle;
-    }
-
-    .stepper-btn {
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 1.1rem;
-      font-weight: 700;
-      width: 28px;
-      height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      gap: 6px;
+      padding: 4px 11px 4px 4px;
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-2);
       cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .stepper-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    .stepper-btn:active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .stepper-val {
-      width: 28px;
-      text-align: center;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent2);
       user-select: none;
     }
 
-    .select-all-row td {
-      background: rgba(124, 109, 250, 0.08);
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding: 8px 12px;
-    }
+    .pchip.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-    /* ── STEP 4: Summary & Sharing ── */
-    .summary-grid {
+    .unit-rows { margin-top: 8px; }
+
+    .unit-row {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 14px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
     }
 
-    .person-card {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      transition: border-color 0.2s;
+    .unit-row .who { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r);
+      background: var(--paper);
     }
+
+    .stepper button {
+      width: 32px;
+      height: 30px;
+      border: none;
+      background: none;
+      font-family: var(--mono);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .stepper button:active { background: var(--paper-2); }
+
+    .stepper .val {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    .unit-block {
+      margin-top: 12px;
+      padding-left: 10px;
+      border-left: 2px solid var(--rule);
+    }
+
+    .unit-block.filled { border-left-color: var(--ink); }
+
+    .unit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .unit-block .chips { margin-top: 6px; }
+
+    /* Table */
+    .assign-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--rule-strong);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .assign-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 460px; }
+
+    .assign-table th {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px 8px;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule-strong);
+      white-space: nowrap;
+    }
+
+    .assign-table td {
+      padding: 10px 8px;
+      border-bottom: 1px dotted var(--rule-strong);
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .assign-table tr:last-child td { border-bottom: none; }
+
+    .assign-table .col-item {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--paper);
+      text-align: left;
+      min-width: 170px;
+      max-width: 210px;
+      box-shadow: 1px 0 0 var(--rule-strong);
+    }
+
+    .assign-table th.col-item { background: var(--paper-2); }
+    .assign-table .col-price { font-family: var(--mono); font-weight: 700; text-align: right; white-space: nowrap; }
+    .assign-table .col-item .ai-bar { margin-top: 6px; }
+    .assign-table .seg button { padding: 4px 6px; font-size: 0.68rem; }
+    .assign-table .col-item { min-width: 196px; }
+    .assign-table .stepper button { width: 26px; }
+    .assign-table .select-all-row td { background: var(--paper-2); font-size: 0.78rem; color: var(--muted); }
+
+    .cb { width: 20px; height: 20px; accent-color: var(--ink); cursor: pointer; }
+
+    .ut-wrap { display: inline-flex; flex-wrap: wrap; gap: 3px; justify-content: center; max-width: 120px; }
+
+    .ut {
+      width: 26px;
+      height: 26px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: 2px;
+      background: var(--paper);
+      cursor: pointer;
+    }
+
+    .ut.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+    /* ── Step 4: Summary ── */
+    .person-card { border-bottom: 1px dashed var(--rule-strong); }
 
     .person-card-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 18px;
+      gap: 10px;
+      padding: 12px 0;
       cursor: pointer;
       user-select: none;
-      transition: background 0.2s;
     }
 
-    .person-card-header:hover {
-      background: rgba(255, 255, 255, 0.04);
+    .person-name { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1rem; }
+    .person-total { font-family: var(--mono); font-weight: 700; font-size: 1.1rem; }
+
+    .chevron { width: 16px; height: 16px; color: var(--muted); transition: transform 0.2s; }
+    .chevron.open { transform: rotate(180deg); }
+
+    .person-items { display: none; padding: 0 0 12px 44px; }
+    .person-items.open { display: block; }
+
+    .line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 3px 0;
     }
 
-    .person-name {
+    .line .nm { color: var(--ink-2); min-width: 0; }
+    .line .nm small { color: var(--muted); font-size: 0.72rem; }
+    .line .dots { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--rule-strong); transform: translateY(-3px); }
+    .line .amt { white-space: nowrap; font-weight: 600; }
+
+    .unassigned-line { margin-top: 12px; font-size: 0.84rem; color: var(--accent); font-family: var(--mono); display: none; }
+
+    .total-wrap { position: relative; }
+
+    .stamp {
+      position: absolute;
+      left: 76px;
+      top: 8px;
+      transform: rotate(-6deg);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--mono);
       font-weight: 700;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      padding: 3px 8px;
+      border-radius: 3px;
+      opacity: 0.8;
+      pointer-events: none;
     }
 
-    .person-total {
-      font-size: 1.35rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--accent2), #e879f9);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+    .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
 
-    .person-items {
-      padding: 0 18px 14px;
-      display: none;
-    }
-
-    .person-items.open {
-      display: block;
-    }
-
-    .person-item-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      font-size: 0.9rem;
-    }
-
-    .person-item-row:last-child {
-      border-bottom: none;
-    }
-
-    .person-item-name {
-      color: var(--muted);
-      padding-right: 8px;
-    }
-
-    .person-item-price {
-      color: var(--text);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .grand-total-bar {
-      background: linear-gradient(135deg, rgba(124, 109, 250, 0.22), rgba(167, 139, 250, 0.15));
-      border: 1px solid rgba(124, 109, 250, 0.35);
-      border-radius: var(--radius-sm);
-      padding: 18px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 16px;
-    }
-
-    .grand-total-bar .label {
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .grand-total-bar .amount {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--accent2);
-    }
-
-    .share-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .chevron {
-      transition: transform 0.3s ease;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .chevron.open {
-      transform: rotate(180deg);
-    }
-
-    /* ── Error banner ── */
-    .error-banner {
-      background: rgba(248, 113, 113, 0.15);
-      border: 1px solid rgba(248, 113, 113, 0.3);
-      border-radius: var(--radius-sm);
-      color: var(--danger);
-      padding: 12px 16px;
-      font-size: 0.88rem;
-      margin-top: 16px;
-      display: none;
-    }
-
-    /* ── Modal de confirmación ── */
+    /* ── Modals ── */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      background: rgba(30, 25, 15, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 9999;
-      animation: fadeIn 0.2s ease;
+      padding: 16px;
+      animation: fadeIn 0.15s ease;
     }
 
     .modal-card {
-      background: #151829;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      max-width: 400px;
       width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-      animation: scaleUp 0.2s ease;
+      max-width: 400px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border-radius: var(--r);
+      padding: 22px 20px 20px;
+      box-shadow: 0 12px 30px rgba(30, 25, 15, 0.25);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .modal-card.wide { max-width: 460px; }
 
-    @keyframes scaleUp {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .modal-icon {
-      font-size: 2.6rem;
-      margin-bottom: 12px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
     .modal-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .modal-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.45;
-      margin-bottom: 24px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: stretch;
-    }
-
-    .modal-actions .btn {
-      flex: 1;
-      padding: 12px 16px;
-    }
-
-    .btn-danger-action {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.95rem;
       font-weight: 700;
-      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .btn-danger-action:hover {
-      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.55);
+    .modal-desc { color: var(--ink-2); font-size: 0.9rem; margin: 8px 0 18px; }
+
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions .btn { flex: 1; padding: 12px 14px; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px);
+      z-index: 1100;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 16px;
+      border-radius: var(--r);
+      font-size: 0.86rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
     }
 
-    .settings-modal-card {
-      background: #151829;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      max-width: 460px;
-      width: 100%;
-      text-align: left;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-      animation: scaleUp 0.2s ease;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .btn-close-modal {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.3rem;
-      cursor: pointer;
-      padding: 4px 8px;
-      line-height: 1;
-      border-radius: 6px;
-      transition: color 0.2s;
-    }
-
-    .btn-close-modal:hover {
-      color: var(--text);
-    }
-
-    /* ── Color palette for participants ── */
-    .color-0 { background: rgba(124, 109, 250, 0.25); color: #a78bfa; }
-    .color-1 { background: rgba(52, 211, 153, 0.2); color: #34d399; }
-    .color-2 { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-    .color-3 { background: rgba(248, 113, 113, 0.2); color: #f87171; }
-    .color-4 { background: rgba(56, 189, 248, 0.2); color: #38bdf8; }
-    .color-5 { background: rgba(232, 121, 249, 0.2); color: #e879f9; }
-
-    /* ── Utilities ── */
     .hidden { display: none !important; }
-    .mt-4 { margin-top: 4px; }
-    .mt-8 { margin-top: 8px; }
 
-    /* ── Mobile responsiveness ── */
-    @media (max-width: 600px) {
-      .card {
-        padding: 20px 16px;
-      }
+    @media (min-width: 600px) {
+      .card { padding: 34px 28px 36px; }
+    }
 
-      .btn {
-        padding: 13px 18px;
-        font-size: 0.95rem;
-      }
-
-      .btn-row {
-        justify-content: stretch;
-      }
-
-      .btn-row .btn {
-        flex: 1;
-      }
-
-      .share-row {
-        grid-template-columns: 1fr;
-      }
-
-      .step1-actions-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .item-row {
-        gap: 6px;
-        padding: 8px;
-      }
-
-      .item-row .item-price-input {
-        width: 68px !important;
-      }
+    @media (max-width: 420px) {
+      .share-row { grid-template-columns: 1fr; }
+      .actions-2 { grid-template-columns: 1fr; }
+      .list-head, .item-row { grid-template-columns: 40px 1fr 76px 28px; gap: 4px; }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <div class="header-content">
-      <div class="header-titles">
-        <h1>🧾 Ticket Splitter</h1>
-        <p>Divide tickets y cuentas de restaurante con IA</p>
-      </div>
-      <button type="button" class="header-settings-btn" id="btn-open-settings" title="Ajustes de IA y Claves">
-        <span>⚙️</span>
-        <span class="settings-btn-badge" id="settings-badge"></span>
-      </button>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Ticket Splitter</h1>
+      <p>Divide la cuenta sin líos</p>
     </div>
+    <button type="button" class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></svg>
+      <span class="settings-dot" id="settings-badge"></span>
+    </button>
   </header>
 
-  <div class="steps">
-    <div class="step-dot active" id="dot-0"></div>
-    <div class="step-dot" id="dot-1"></div>
-    <div class="step-dot" id="dot-2"></div>
-    <div class="step-dot" id="dot-3"></div>
-  </div>
+  <nav class="steps" id="steps" aria-label="Pasos">
+    <button type="button" data-step="0">Foto</button><i>·</i>
+    <button type="button" data-step="1">Revisar</button><i>·</i>
+    <button type="button" data-step="2">Personas</button><i>·</i>
+    <button type="button" data-step="3">Reparto</button><i>·</i>
+    <button type="button" data-step="4">Total</button>
+  </nav>
 
-  <!-- ══════════════ STEP 0: Upload ══════════════ -->
-  <div class="card" id="step-0">
-    <div class="card-title">Sube o toma foto del ticket</div>
-    <div class="card-subtitle">Fotografía el recibo claramente para que Gemini extraiga los artículos y precios automáticamente.</div>
+  <main class="sheet">
 
-    <!-- Cámara vs Galería -->
-    <div class="upload-options-grid">
-      <button type="button" class="upload-choice-btn" id="btn-camera">
-        <span class="upload-choice-icon">📷</span>
-        <span class="upload-choice-title">Tomar foto</span>
-        <span class="upload-choice-sub">Cámara en vivo</span>
-      </button>
-      <button type="button" class="upload-choice-btn" id="btn-gallery">
-        <span class="upload-choice-icon">🖼️</span>
-        <span class="upload-choice-title">Galería</span>
-        <span class="upload-choice-sub">Fotos o archivos</span>
-      </button>
-    </div>
-
-    <!-- Hidden file inputs -->
-    <input type="file" id="camera-input" accept="image/*" capture="environment" style="display:none;" />
-    <input type="file" id="gallery-input" accept="image/*" style="display:none;" />
-
-    <!-- Drag & drop zone -->
-    <div class="upload-drop-hint" id="drop-zone">
-      📂 O arrastra y suelta la imagen del ticket aquí (JPG, PNG, WEBP, HEIC)
-    </div>
-
-    <div id="preview-wrap">
-      <img id="preview-img" src="" alt="Vista previa del ticket" />
-      <div class="preview-bar">
-        <span>Foto cargada correctamente</span>
-        <button type="button" class="btn-link" id="btn-change-img">Cambiar foto 🔄</button>
+    <!-- ══════════ STEP 0: Upload ══════════ -->
+    <section class="card" id="step-0">
+      <div class="resume hidden" id="resume-panel">
+        <img id="resume-thumb" alt="" />
+        <div class="resume-info">
+          <div class="resume-label">Último ticket</div>
+          <div class="resume-date" id="resume-date"></div>
+          <div class="resume-meta" id="resume-meta"></div>
+        </div>
+        <div class="resume-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-resume">Continuar</button>
+          <button type="button" class="btn-link" id="btn-discard">Descartar</button>
+        </div>
       </div>
-    </div>
 
-    <div class="error-banner" id="upload-error"></div>
+      <h2 class="card-title">Nuevo ticket</h2>
+      <p class="card-subtitle">Haz una foto al ticket o súbela. Los artículos y precios se leen solos.</p>
 
-    <div class="btn-row">
-      <button class="btn btn-primary" id="btn-analyze" disabled>
-        ✨ Analizar Ticket
-      </button>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 0.5: Processing ══════════════ -->
-  <div class="card hidden" id="step-loading">
-    <div class="spinner-wrap">
-      <div class="spinner"></div>
-      <div class="spinner-text" id="spinner-text">Leyendo tu ticket con Inteligencia Artificial…</div>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 1: Review items ══════════════ -->
-  <div class="card hidden" id="step-1">
-    <div class="card-title">Revisar Artículos</div>
-    <div class="card-subtitle">Verifica los artículos, cantidades y precios extraídos. Puedes editar o añadir lo que falte.</div>
-
-    <div id="fallback-notice-banner" class="fallback-notice" style="display:none;"></div>
-
-    <!-- Barra de suma total para comprobación rápida -->
-    <div class="step-total-bar">
-      <div class="step-total-info">
-        <span class="label">Suma total de artículos</span>
-        <span class="hint">Compara con el total impreso de tu ticket</span>
+      <div class="upload-options-grid">
+        <button type="button" class="upload-choice-btn" id="btn-camera">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11h-17z" /><circle cx="12" cy="13" r="3.5" /></svg>
+          <span class="upload-choice-title">Cámara</span>
+          <span class="upload-choice-sub">Hacer foto</span>
+        </button>
+        <button type="button" class="upload-choice-btn" id="btn-gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1" /><circle cx="9" cy="10" r="1.6" /><path d="M4 17l5-5 4 4 3-3 4 4" /></svg>
+          <span class="upload-choice-title">Galería</span>
+          <span class="upload-choice-sub">Elegir imagen</span>
+        </button>
       </div>
-      <span class="step-total-amount" id="step1-total-amount">€0.00</span>
-    </div>
 
-    <div class="items-list" id="items-list"></div>
-    <div class="step1-actions-grid">
-      <button type="button" class="add-row-btn" id="add-item-btn">+ Añadir manual</button>
-      <button type="button" class="add-ticket-btn" id="btn-add-ticket">📸 + Añadir otro ticket</button>
-    </div>
+      <input type="file" id="camera-input" accept="image/*" capture="environment" hidden />
+      <input type="file" id="gallery-input" accept="image/*" hidden />
 
-    <!-- Hidden file inputs for adding another ticket -->
-    <input type="file" id="append-camera-input" accept="image/*" capture="environment" style="display:none;" />
-    <input type="file" id="append-gallery-input" accept="image/*" style="display:none;" />
+      <div class="drop-zone" id="drop-zone">o arrastra aquí la imagen (JPG, PNG, WEBP, HEIC)</div>
 
-    <div class="error-banner" id="items-error"></div>
-    <div class="btn-row">
-      <button type="button" class="btn btn-ghost" id="btn-back-0">← Atrás</button>
-      <button type="button" class="btn btn-primary" id="btn-to-participants">Continuar →</button>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 2: Participants ══════════════ -->
-  <div class="card hidden" id="step-2">
-    <div class="card-title">¿Quiénes comparten?</div>
-    <div class="card-subtitle">Escribe los nombres de las personas. Se guardarán automáticamente en tu dispositivo para la próxima vez.</div>
-
-    <div class="participants-list" id="participants-list"></div>
-    <button type="button" class="add-row-btn" id="add-p-btn">+ Añadir persona</button>
-
-    <!-- Amigos guardados en el dispositivo para añadir con un toque -->
-    <div class="frequent-p-wrap" id="frequent-p-wrap" style="display:none;">
-      <span class="frequent-p-title">Amigos guardados (toca para añadir):</span>
-      <div class="frequent-p-chips" id="frequent-p-chips"></div>
-    </div>
-
-    <div class="error-banner" id="p-error"></div>
-    <div class="btn-row">
-      <button type="button" class="btn btn-ghost" id="btn-back-1">← Atrás</button>
-      <button type="button" class="btn btn-primary" id="btn-to-assign">Continuar a Asignar →</button>
-    </div>
-  </div>
-
-  <!-- ══════════════ STEP 3: Assign ══════════════ -->
-  <div class="card hidden" id="step-3">
-    <div class="step3-header-row">
-      <div>
-        <div class="card-title">Asignar Artículos</div>
-        <div class="card-subtitle">Asigna a quién corresponde cada gasto tocando las personas.</div>
+      <div id="preview-wrap">
+        <img id="preview-img" src="" alt="Vista previa del ticket" />
+        <div class="preview-bar">
+          <span>Foto lista</span>
+          <button type="button" class="btn-link" id="btn-change-img">Cambiar foto</button>
+        </div>
       </div>
-      <!-- Selector de vista en la esquina superior -->
-      <div class="view-switch-wrap">
-        <button type="button" class="view-switch-btn active" id="btn-view-cards" title="Modo tarjetas vertical (cómodo en móvil)">📱 Tarjetas</button>
-        <button type="button" class="view-switch-btn" id="btn-view-table" title="Modo tabla cuadrícula (completo)">📊 Tabla</button>
+
+      <div class="error-banner" id="upload-error"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-analyze" disabled>Leer ticket</button>
       </div>
-    </div>
+    </section>
 
-    <!-- Contenedor Modo Tarjetas (Mobile-first, sin scroll horizontal) -->
-    <div class="assign-cards-wrap" id="assign-cards-wrap"></div>
+    <!-- ══════════ Loading ══════════ -->
+    <section class="card hidden" id="step-loading">
+      <div class="loader">
+        <div class="loader-bar"><span></span></div>
+        <p id="spinner-text">Leyendo el ticket…</p>
+      </div>
+    </section>
 
-    <!-- Contenedor Modo Tabla (Cuadrícula clásica) -->
-    <div class="assign-table-wrap hidden" id="assign-table-wrap">
-      <table class="assign-table" id="assign-table"></table>
-    </div>
+    <!-- ══════════ STEP 1: Review items ══════════ -->
+    <section class="card hidden" id="step-1">
+      <h2 class="card-title">Revisar artículos</h2>
+      <p class="card-subtitle">Corrige lo que se haya leído mal y añade lo que falte.</p>
 
-    <div class="error-banner" id="assign-error"></div>
-    <div class="btn-row">
-      <button type="button" class="btn btn-ghost" id="btn-back-2">← Atrás</button>
-      <button type="button" class="btn btn-primary" id="btn-to-summary">Ver Resumen →</button>
-    </div>
-  </div>
+      <div class="notice" id="fallback-notice-banner"></div>
 
-  <!-- ══════════════ STEP 4: Summary ══════════════ -->
-  <div class="card hidden" id="step-4">
-    <div class="card-title">💸 Resumen y Desglose</div>
-    <div class="card-subtitle">Toca sobre una persona para ver el detalle de lo que consumió.</div>
+      <div class="list-head"><span>Uds</span><span>Artículo</span><span>Importe</span><span></span></div>
+      <div id="items-list"></div>
 
-    <div class="summary-grid" id="summary-grid"></div>
-    
-    <div class="grand-total-bar" id="grand-total-bar">
-      <span class="label">🧾 Total de la cuenta</span>
-      <span class="amount" id="grand-total-amount">€0.00</span>
-    </div>
+      <div class="actions-2">
+        <button type="button" class="btn-add" id="add-item-btn">+ Añadir artículo</button>
+        <button type="button" class="btn-add" id="btn-add-ticket">+ Añadir otro ticket</button>
+      </div>
 
-    <!-- Opciones de Compartir en Móvil -->
-    <div class="share-row">
-      <button type="button" class="btn btn-whatsapp" id="btn-share-whatsapp">
-        💬 Compartir en WhatsApp
-      </button>
-      <button type="button" class="btn btn-ghost" id="btn-share-native">
-        📤 Compartir resumen
-      </button>
-    </div>
+      <div class="total-line">
+        <span class="label">TOTAL</span>
+        <span class="amount" id="step1-total-amount">0,00 €</span>
+      </div>
+      <div class="total-hint">Compáralo con el total impreso en el ticket.</div>
 
-    <div class="btn-row">
-      <button type="button" class="btn btn-ghost" id="btn-back-3">← Atrás</button>
-      <button type="button" class="btn btn-primary" id="btn-restart">Empezar de nuevo 🔄</button>
-    </div>
-  </div>
+      <input type="file" id="append-camera-input" accept="image/*" capture="environment" hidden />
+      <input type="file" id="append-gallery-input" accept="image/*" hidden />
 
-  <!-- ══════════════ Modal de confirmación para salir/reiniciar ══════════════ -->
+      <div class="error-banner" id="items-error"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+        <button type="button" class="btn btn-primary" id="btn-to-participants">Continuar</button>
+      </div>
+    </section>
+
+    <!-- ══════════ STEP 2: Participants ══════════ -->
+    <section class="card hidden" id="step-2">
+      <h2 class="card-title">¿Quién paga?</h2>
+      <p class="card-subtitle">Los nombres se guardan en este dispositivo para la próxima vez.</p>
+
+      <div class="participants-list" id="participants-list"></div>
+      <button type="button" class="btn-add" id="add-p-btn">+ Añadir persona</button>
+
+      <div class="frequent-p-wrap" id="frequent-p-wrap" style="display:none;">
+        <span class="frequent-p-title">Guardados · toca para añadir</span>
+        <div class="frequent-p-chips" id="frequent-p-chips"></div>
+      </div>
+
+      <div class="error-banner" id="p-error"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+        <button type="button" class="btn btn-primary" id="btn-to-assign">Continuar</button>
+      </div>
+    </section>
+
+    <!-- ══════════ STEP 3: Assign ══════════ -->
+    <section class="card hidden" id="step-3">
+      <div class="title-row">
+        <div>
+          <h2 class="card-title">Reparto</h2>
+          <p class="card-subtitle">Marca quién ha tomado cada cosa.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Vista">
+          <button type="button" id="btn-view-cards">Lista</button>
+          <button type="button" id="btn-view-table">Tabla</button>
+        </div>
+      </div>
+
+      <div id="assign-cards-wrap"></div>
+      <div class="assign-table-wrap hidden" id="assign-table-wrap">
+        <table class="assign-table" id="assign-table"></table>
+      </div>
+
+      <div class="error-banner" id="assign-error"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+        <button type="button" class="btn btn-primary" id="btn-to-summary">Ver total</button>
+      </div>
+    </section>
+
+    <!-- ══════════ STEP 4: Summary ══════════ -->
+    <section class="card hidden" id="step-4">
+      <h2 class="card-title">Lo que paga cada uno</h2>
+      <p class="card-subtitle">Toca un nombre para ver el detalle.</p>
+
+      <div id="summary-grid"></div>
+      <div class="unassigned-line" id="unassigned-line"></div>
+
+      <div class="total-wrap">
+        <div class="total-line" style="margin-top:28px;">
+          <span class="label">TOTAL</span>
+          <span class="amount" id="grand-total-amount">0,00 €</span>
+        </div>
+        <span class="stamp">REPARTIDO</span>
+      </div>
+
+      <div class="share-row">
+        <button type="button" class="btn btn-whatsapp" id="btn-share-whatsapp">Enviar por WhatsApp</button>
+        <button type="button" class="btn btn-ghost" id="btn-share-native">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4" /><path d="M5 12v7h14v-7" /></svg>
+          Compartir
+        </button>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" data-back>Atrás</button>
+        <button type="button" class="btn btn-primary" id="btn-restart">Nueva cuenta</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ Confirm modal ══════════ -->
   <div class="modal-overlay hidden" id="confirm-modal">
     <div class="modal-card">
-      <div class="modal-icon" id="modal-icon">⚠️</div>
-      <div class="modal-title" id="modal-title">¿Volver al inicio?</div>
-      <div class="modal-desc" id="modal-desc">
-        Si regresas a la pantalla inicial se descartará el ticket analizado y tendrás que volver a tomar la foto.
-      </div>
+      <div class="modal-title" id="modal-title">¿Seguro?</div>
+      <div class="modal-desc" id="modal-desc"></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-ghost" id="modal-btn-cancel">Cancelar</button>
-        <button type="button" class="btn btn-danger-action" id="modal-btn-confirm">Sí, salir</button>
+        <button type="button" class="btn btn-danger" id="modal-btn-confirm">Sí</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal para elegir fuente del segundo ticket -->
+  <!-- ══════════ Append ticket modal ══════════ -->
   <div class="modal-overlay hidden" id="append-ticket-modal">
     <div class="modal-card">
-      <div class="modal-icon">🧾</div>
       <div class="modal-title">Añadir otro ticket</div>
-      <div class="modal-desc">
-        Toma una foto o sube la imagen de otro ticket (ej. Supermercado Chino, Mercadona...). Sus artículos se sumarán a la cuenta actual.
-      </div>
-      <div class="upload-options-grid" style="margin-bottom:14px;">
+      <div class="modal-desc">Sus artículos se suman a la cuenta actual.</div>
+      <div class="upload-options-grid" style="margin-bottom:12px;">
         <button type="button" class="upload-choice-btn" id="btn-append-camera">
-          <span class="upload-choice-icon">📷</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11h-17z" /><circle cx="12" cy="13" r="3.5" /></svg>
           <span class="upload-choice-title">Cámara</span>
-          <span class="upload-choice-sub">Tomar foto</span>
         </button>
         <button type="button" class="upload-choice-btn" id="btn-append-gallery">
-          <span class="upload-choice-icon">🖼️</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1" /><circle cx="9" cy="10" r="1.6" /><path d="M4 17l5-5 4 4 3-3 4 4" /></svg>
           <span class="upload-choice-title">Galería</span>
-          <span class="upload-choice-sub">Subir foto</span>
         </button>
       </div>
-      <button type="button" class="btn btn-ghost" id="btn-append-cancel" style="width:100%;">Cancelar</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-append-cancel">Cancelar</button>
     </div>
   </div>
 
-  <!-- ══════════════ MODAL: Settings (IA & Claves) ══════════════ -->
+  <!-- ══════════ Settings modal ══════════ -->
   <div class="modal-overlay hidden" id="settings-modal">
-    <div class="settings-modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span style="font-size:1.4rem;">⚙️</span>
-          <span style="font-size:1.2rem; font-weight:800; color:var(--text);">Ajustes de IA</span>
-        </div>
-        <button type="button" class="btn-close-modal" id="btn-close-settings" title="Cerrar">✕</button>
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div class="modal-title">Ajustes</div>
+        <button type="button" class="btn-x" id="btn-close-settings" aria-label="Cerrar">×</button>
       </div>
-      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:18px; line-height:1.4;">
-        Configura tu clave de Gemini y el modelo de inteligencia artificial para procesar tus tickets.
-      </p>
+      <p class="modal-desc" style="margin-bottom:4px;">Clave de Gemini y modelo con el que se leen los tickets.</p>
 
-      <!-- Clave Principal -->
-      <label class="field-label" for="api-key-input" style="margin-top:0;">Gemini API Key</label>
+      <label class="field-label" for="api-key-input">Gemini API key</label>
       <div class="api-key-wrap">
-        <input type="password" id="api-key-input" placeholder="Pega tu clave AIza… aquí" value="" />
-        <button type="button" class="btn-toggle-eye" id="btn-toggle-key" title="Mostrar/Ocultar clave">👁️</button>
+        <input type="password" id="api-key-input" placeholder="AIza…" value="" autocomplete="off" />
+        <button type="button" class="btn-toggle-eye" id="btn-toggle-key">Mostrar</button>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; margin-bottom:16px;">
-        <span style="font-size:0.73rem; color:var(--muted);">🔒 Guardada solo en tu dispositivo</span>
-        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="font-size:0.73rem; color:var(--accent2); text-decoration:underline;">Conseguir clave gratis ↗</a>
+      <div class="hint" style="display:flex; justify-content:space-between; gap:8px;">
+        <span>Se guarda solo en este dispositivo.</span>
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:var(--ink-2);">Conseguir clave gratis ↗</a>
       </div>
 
-      <!-- Selector de Modelo -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-        <label class="field-label" for="model-select" style="margin-top:0; margin-bottom:0;">Modelo de IA</label>
-        <span style="font-size:0.7rem; padding:2px 8px; border-radius:10px; background:rgba(46,204,113,0.15); color:#2ecc71; font-weight:600;">🔄 Cascada activa</span>
-      </div>
+      <label class="field-label" for="model-select">Modelo</label>
       <select id="model-select" class="form-select">
-        <option value="auto">⚡ Automático (2.5 Flash ➔ 2.0 ➔ 1.5 si se agota)</option>
-        <option value="gemini-2.5-flash">🌟 Gemini 2.5 Flash (Máxima precisión / 20 req/día)</option>
-        <option value="gemini-2.0-flash">🚀 Gemini 2.0 Flash (Rápido y cuota independiente)</option>
-        <option value="gemini-1.5-flash">📦 Gemini 1.5 Flash (Alta disponibilidad / Respaldo)</option>
-        <option value="gemini-1.5-flash-8b">🍃 Gemini 1.5 Flash 8B (Ultraligero)</option>
+        <option value="auto">Automático (2.5 Flash → 2.0 → 1.5 si se agota)</option>
+        <option value="gemini-2.5-flash">Gemini 2.5 Flash · más preciso</option>
+        <option value="gemini-2.0-flash">Gemini 2.0 Flash · rápido</option>
+        <option value="gemini-1.5-flash">Gemini 1.5 Flash · respaldo</option>
+        <option value="gemini-1.5-flash-8b">Gemini 1.5 Flash 8B · ligero</option>
       </select>
-      <p style="font-size:0.74rem; color:var(--muted); margin-top:5px; margin-bottom:16px; line-height:1.35;">
-        💡 El modo <strong>Automático</strong> pasa solo a Gemini 2.0 o 1.5 si se acaban las 20 peticiones diarias de 2.5.
-      </p>
+      <p class="hint">En automático, si se acaba la cuota diaria de un modelo se pasa al siguiente.</p>
 
-      <!-- Clave de Reserva Opcional -->
-      <details class="adv-details" style="margin-bottom:20px;">
-        <summary>➕ 2ª Clave API de Reserva (Opcional)</summary>
-        <div style="padding-top:10px;">
-          <label class="field-label" for="api-key-backup-input" style="margin-top:0;">Clave de Reserva</label>
-          <div class="api-key-wrap">
-            <input type="password" id="api-key-backup-input" placeholder="Segunda clave de otro proyecto de AI Studio…" value="" />
-          </div>
-          <p style="font-size:0.73rem; color:var(--muted); margin-top:5px; line-height:1.35;">
-            Si creas otro proyecto gratuito en Google AI Studio, pega aquí su clave. Se usará si se agotan todas las cuotas de la primera.
-          </p>
+      <details class="adv-details">
+        <summary>Clave de reserva (opcional)</summary>
+        <div style="padding-top:8px;">
+          <input type="password" id="api-key-backup-input" placeholder="Clave de otro proyecto de AI Studio" value="" autocomplete="off" />
+          <p class="hint">Se usa si se agotan todas las cuotas de la clave principal.</p>
         </div>
       </details>
 
-      <button type="button" class="btn btn-primary" id="btn-save-settings" style="width:100%;">
-        Guardar y Cerrar
-      </button>
+      <button type="button" class="btn btn-primary btn-block" id="btn-save-settings">Guardar</button>
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    // ─── PWA Service Worker Registration ─────────────────────────────────────
+    // ─── PWA ─────────────────────────────────────────────────────────────────
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1833,36 +1242,32 @@
     // ─── State ───────────────────────────────────────────────────────────────
     let imageBase64 = '';
     let imageMime = 'image/jpeg';
-    let items = [];             // [{ qty: 1, name: '', price: 0.00 }]
-    let participants = [];      // [{ name: '' }]
-    let assignments = {};       // { itemIndex: { pIndex: count } }
-    let itemModes = {};         // { itemIndex: 'equal' | 'units' }
+    let pendingThumb = '';       // miniatura de la foto cargada (aún sin analizar)
+    let imageThumb = '';         // miniatura del ticket actual (se guarda en caché)
+    let items = [];              // [{ qty, name, price }]
+    let participants = [];       // [{ name }]
+    let assignments = {};        // { itemIdx: { pIdx: count } }   (modos 'equal' y 'units')
+    let itemModes = {};          // { itemIdx: 'equal' | 'units' | 'perunit' }
+    let unitAssignments = {};    // { itemIdx: [ [pIdx, …], … ] }  (modo 'perunit', un array por unidad)
+    let currentStep = 0;
+    let lastWorkStep = 1;
+    let isLoading = false;
 
     // ─── Helpers ─────────────────────────────────────────────────────────────
     const $ = id => document.getElementById(id);
-    const fmt = n => `€${Number(n || 0).toFixed(2)}`;
-    const COLORS = ['color-0', 'color-1', 'color-2', 'color-3', 'color-4', 'color-5'];
-    const INITIALS = name => (name || '').trim().split(/\s+/).map(w => w[0].toUpperCase()).join('').slice(0, 2) || '?';
+    const fmt = n => `${(Number(n) || 0).toFixed(2).replace('.', ',')} €`;
+    const COLORS = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'];
+    const INITIALS = name => (name || '').trim().split(/\s+/).filter(Boolean).map(w => w[0].toUpperCase()).join('').slice(0, 2) || '?';
+    const qtyOf = it => Math.max(1, parseInt(it.qty, 10) || 1);
+    const priceOf = it => parseFloat(it.price) || 0;
+    const CHEVRON = '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 
-    function vibrate(ms = 10) {
-      if (navigator.vibrate) navigator.vibrate(ms);
+    function escHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function showStep(n) {
-      ['step-0', 'step-loading', 'step-1', 'step-2', 'step-3', 'step-4'].forEach(id => $(id).classList.add('hidden'));
-      const target = n === 'loading' ? 'step-loading' : `step-${n}`;
-      $(target).classList.remove('hidden');
-      
-      // Update step dots
-      [0, 1, 2, 3].forEach(i => {
-        const dot = $(`dot-${i}`);
-        dot.classList.remove('active', 'done');
-        if (typeof n === 'number') {
-          if (i < n) dot.classList.add('done');
-          if (i === n) dot.classList.add('active');
-        }
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function vibrate(ms = 8) {
+      if (navigator.vibrate) navigator.vibrate(ms);
     }
 
     function showError(id, msg) {
@@ -1872,53 +1277,347 @@
     }
     function clearError(id) { $(id).style.display = 'none'; }
 
-    // ─── Confirmation Modal Helper ───────────────────────────────────────────
-    let modalConfirmCallback = null;
-
-    function showConfirmModal({ icon = '⚠️', title, desc, confirmText = 'Sí, continuar', onConfirm }) {
-      $('modal-icon').textContent = icon;
-      $('modal-title').textContent = title;
-      $('modal-desc').textContent = desc;
-      $('modal-btn-confirm').textContent = confirmText;
-      modalConfirmCallback = onConfirm;
-      $('confirm-modal').classList.remove('hidden');
+    let toastTimer = null;
+    function showToast(msg, ms = 2000) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), ms);
     }
 
-    $('modal-btn-confirm').addEventListener('click', () => {
+    // ─── Views ───────────────────────────────────────────────────────────────
+    function showStep(n) {
+      ['step-0', 'step-loading', 'step-1', 'step-2', 'step-3', 'step-4'].forEach(id => $(id).classList.add('hidden'));
+      $(n === 'loading' ? 'step-loading' : `step-${n}`).classList.remove('hidden');
+      if (typeof n === 'number') updateStepNav(n);
+      window.scrollTo({ top: 0 });
+    }
+
+    function participantsReady() {
+      return participants.length > 0 && participants.every(p => (p.name || '').trim());
+    }
+
+    function canJumpTo(k) {
+      if (k === currentStep) return false;
+      if (k === 0) return true;
+      if (!items.length) return false;
+      if (k <= 2 || k <= currentStep) return true;
+      return currentStep === 2 || participantsReady();
+    }
+
+    function updateStepNav(n) {
+      document.querySelectorAll('#steps button[data-step]').forEach(b => {
+        const k = +b.dataset.step;
+        const can = canJumpTo(k);
+        b.classList.toggle('active', k === n);
+        b.classList.toggle('done', k < n);
+        b.classList.toggle('reachable', can);
+        b.disabled = k !== n && !can;
+      });
+    }
+
+    // Saltar directamente a cualquier paso desde la barra superior
+    function jumpTo(n) {
+      if (isLoading || n === currentStep || !canJumpTo(n)) return;
       vibrate();
-      $('confirm-modal').classList.add('hidden');
-      if (modalConfirmCallback) {
-        modalConfirmCallback();
-        modalConfirmCallback = null;
+
+      if (n < currentStep) {
+        if (n === 0 && items.length) {
+          showConfirmModal({
+            title: '¿Volver al inicio?',
+            desc: 'El ticket queda guardado y podrás retomarlo desde la pantalla de inicio.',
+            confirmText: 'Volver',
+            onConfirm: () => { navBypass = true; history.go(-currentStep); }
+          });
+          return;
+        }
+        navBypass = true;
+        history.go(n - currentStep);
+        return;
       }
+
+      // Hacia delante: validar lo que haga falta por el camino
+      if (currentStep === 2 && !commitParticipants()) return;
+      if (currentStep < 2 && n >= 3 && !participantsReady()) n = 2;
+
+      ensureStepZeroEntry();
+      for (let k = currentStep + 1; k <= n; k++) history.pushState({ step: k }, '');
+      currentStep = n;
+      renderStep(n);
+      persistSoon();
+    }
+
+    document.querySelectorAll('#steps button[data-step]').forEach(b => {
+      b.addEventListener('click', () => jumpTo(+b.dataset.step));
     });
 
-    $('modal-btn-cancel').addEventListener('click', () => {
+    function renderStep(n) {
+      if (n === 0) renderResumePanel();
+      if (n === 1) buildItemsStep();
+      if (n === 2) buildParticipantsStep();
+      if (n === 3) buildAssignStep();
+      if (n === 4) buildSummary();
+      if (n >= 1) lastWorkStep = Math.max(lastWorkStep, n);
+      showStep(n);
+    }
+
+    function setLoading(on) {
+      isLoading = on;
+      if (on) showStep('loading');
+    }
+
+    // ─── Navegación con historial (botón/gesto Atrás del móvil) ─────────────
+    // Pila: [guard] [paso 0] [paso 1] … [paso n]. El paso k vive siempre k entradas por encima del 0.
+    let navBypass = false;
+    let exitTimer = null;
+
+    function ensureStepZeroEntry() {
+      if (history.state && history.state.guard) history.pushState({ step: 0 }, '');
+    }
+
+    // Avanzar un paso (siempre de n a n+1)
+    function goTo(n) {
+      ensureStepZeroEntry();
+      history.pushState({ step: n }, '');
+      currentStep = n;
+      renderStep(n);
+      persistSoon();
+    }
+
+    function goBack() {
       vibrate();
-      $('confirm-modal').classList.add('hidden');
-      modalConfirmCallback = null;
+      history.back();
+    }
+
+    function openModal(id) { $(id).classList.remove('hidden'); }
+
+    function closeModal(el) {
+      el.classList.add('hidden');
+      if (el.id === 'confirm-modal') modalConfirmCallback = null;
+      if (el.id === 'settings-modal') updateSettingsStatusUI();
+    }
+
+    window.addEventListener('popstate', e => {
+      const st = e.state || { guard: true };
+
+      if (navBypass) {
+        navBypass = false;
+        const t = typeof st.step === 'number' ? st.step : 0;
+        currentStep = t;
+        renderStep(t);
+        if (st.guard) history.pushState({ step: 0 }, '');
+        return;
+      }
+
+      // Mientras se lee el ticket no se puede salir
+      if (isLoading) {
+        history.pushState({ step: currentStep }, '');
+        return;
+      }
+
+      // Un modal abierto: Atrás solo lo cierra
+      const open = document.querySelector('.modal-overlay:not(.hidden)');
+      if (open) {
+        closeModal(open);
+        history.pushState({ step: currentStep }, '');
+        return;
+      }
+
+      // Salir de la app desde la pantalla inicial: doble pulsación
+      if (st.guard) {
+        showToast('Pulsa atrás otra vez para salir');
+        clearTimeout(exitTimer);
+        exitTimer = setTimeout(() => {
+          if (history.state && history.state.guard) history.pushState({ step: 0 }, '');
+        }, 2200);
+        return;
+      }
+
+      const target = st.step;
+      if (target === currentStep) return;
+
+      if (currentStep === 1 && target === 0 && items.length) {
+        history.pushState({ step: 1 }, '');
+        showConfirmModal({
+          title: '¿Volver al inicio?',
+          desc: 'El ticket queda guardado y podrás retomarlo desde la pantalla de inicio.',
+          confirmText: 'Volver',
+          onConfirm: () => { navBypass = true; history.back(); }
+        });
+        return;
+      }
+
+      currentStep = target;
+      renderStep(target);
+      persistSoon();
     });
 
-    // Prevent accidental page close or reload when ticket data is present
+    document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', goBack));
+
+    // Respaldo en escritorio
     window.addEventListener('beforeunload', e => {
-      if (items.length > 0) {
+      if (isLoading) {
         e.preventDefault();
         e.returnValue = '';
       }
     });
 
-    // ─── Load & Save Gemini API Key & Preferences ────────────────────────────
-    const savedApiKey = localStorage.getItem('gemini_api_key');
-    if (savedApiKey) {
-      $('api-key-input').value = savedApiKey;
+    // ─── Confirm modal ───────────────────────────────────────────────────────
+    let modalConfirmCallback = null;
+
+    function showConfirmModal({ title, desc, confirmText = 'Sí', onConfirm }) {
+      $('modal-title').textContent = title;
+      $('modal-desc').textContent = desc;
+      $('modal-btn-confirm').textContent = confirmText;
+      modalConfirmCallback = onConfirm;
+      openModal('confirm-modal');
     }
+
+    $('modal-btn-confirm').addEventListener('click', () => {
+      vibrate();
+      const cb = modalConfirmCallback;
+      closeModal($('confirm-modal'));
+      if (cb) cb();
+    });
+
+    $('modal-btn-cancel').addEventListener('click', () => {
+      vibrate();
+      closeModal($('confirm-modal'));
+    });
+
+    // ─── Caché del último ticket ─────────────────────────────────────────────
+    const CACHE_KEY = 'last_ticket_v1';
+    let persistTimer = null;
+
+    function persistSoon() {
+      clearTimeout(persistTimer);
+      persistTimer = setTimeout(persistNow, 300);
+    }
+
+    function persistNow() {
+      clearTimeout(persistTimer);
+      if (!items.length) return;
+      const snap = {
+        items, participants, assignments, itemModes, unitAssignments,
+        step: lastWorkStep, savedAt: Date.now(), thumb: imageThumb
+      };
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(snap));
+      } catch (e) {
+        try {
+          snap.thumb = '';
+          localStorage.setItem(CACHE_KEY, JSON.stringify(snap));
+        } catch (e2) {}
+      }
+    }
+
+    function readCache() {
+      try {
+        const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+        return c && Array.isArray(c.items) && c.items.length ? c : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearCache() {
+      try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
+    }
+
+    function loadCache(c) {
+      items = c.items || [];
+      participants = c.participants || [];
+      assignments = c.assignments || {};
+      itemModes = c.itemModes || {};
+      unitAssignments = c.unitAssignments || {};
+      imageThumb = c.thumb || '';
+      lastWorkStep = c.step || 1;
+    }
+
+    function resetTicketState() {
+      items = [];
+      participants = [];
+      assignments = {};
+      itemModes = {};
+      unitAssignments = {};
+      imageThumb = '';
+      lastWorkStep = 1;
+    }
+
+    document.addEventListener('input', persistSoon);
+    document.addEventListener('click', persistSoon);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') persistNow();
+    });
+    window.addEventListener('pagehide', persistNow);
+
+    function formatWhen(ts) {
+      const d = new Date(ts);
+      const now = new Date();
+      const time = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      if (d.toDateString() === now.toDateString()) return `Hoy, ${time}`;
+      const y = new Date(now);
+      y.setDate(now.getDate() - 1);
+      if (d.toDateString() === y.toDateString()) return `Ayer, ${time}`;
+      return `${d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })}, ${time}`;
+    }
+
+    function renderResumePanel() {
+      const c = readCache();
+      const panel = $('resume-panel');
+      if (!c) { panel.classList.add('hidden'); return; }
+      const total = c.items.reduce((s, it) => s + priceOf(it), 0);
+      const n = c.items.length;
+      $('resume-date').textContent = formatWhen(c.savedAt);
+      $('resume-meta').textContent = `${n} artículo${n === 1 ? '' : 's'} · ${fmt(total)}`;
+      const img = $('resume-thumb');
+      if (c.thumb) { img.src = c.thumb; img.classList.remove('hidden'); }
+      else { img.removeAttribute('src'); img.classList.add('hidden'); }
+      panel.classList.remove('hidden');
+    }
+
+    $('btn-resume').addEventListener('click', () => {
+      vibrate();
+      const c = readCache();
+      if (!c) return;
+      loadCache(c);
+      let target = Math.min(Math.max(1, c.step || 1), 4);
+      if (target >= 3 && !participants.length) target = 2;
+      ensureStepZeroEntry();
+      for (let k = 1; k <= target; k++) history.pushState({ step: k }, '');
+      currentStep = target;
+      renderStep(target);
+    });
+
+    $('btn-discard').addEventListener('click', () => {
+      vibrate();
+      showConfirmModal({
+        title: '¿Descartar el ticket?',
+        desc: 'Se borrará el último ticket guardado con sus personas y el reparto.',
+        confirmText: 'Descartar',
+        onConfirm: () => {
+          resetTicketState();
+          clearCache();
+          renderResumePanel();
+        }
+      });
+    });
+
+    // ─── Ajustes (clave y modelo) ────────────────────────────────────────────
+    const savedApiKey = localStorage.getItem('gemini_api_key');
+    if (savedApiKey) $('api-key-input').value = savedApiKey;
+
     $('api-key-input').addEventListener('input', e => {
       localStorage.setItem('gemini_api_key', e.target.value.trim());
       updateSettingsStatusUI();
     });
+
     $('btn-toggle-key').addEventListener('click', () => {
       const input = $('api-key-input');
-      input.type = input.type === 'password' ? 'text' : 'password';
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      $('btn-toggle-key').textContent = show ? 'Ocultar' : 'Mostrar';
     });
 
     const AVAILABLE_MODELS = [
@@ -1929,96 +1628,60 @@
     ];
 
     const modelSelect = $('model-select');
-    const savedModel = localStorage.getItem('gemini_model') || 'auto';
-    if (modelSelect) {
-      modelSelect.value = savedModel;
-      modelSelect.addEventListener('change', e => {
-        localStorage.setItem('gemini_model', e.target.value);
-        updateSettingsStatusUI();
-      });
-    }
+    modelSelect.value = localStorage.getItem('gemini_model') || 'auto';
+    modelSelect.addEventListener('change', e => localStorage.setItem('gemini_model', e.target.value));
 
     const backupKeyInput = $('api-key-backup-input');
-    const savedBackupKey = localStorage.getItem('gemini_api_key_backup');
-    if (backupKeyInput && savedBackupKey) {
-      backupKeyInput.value = savedBackupKey;
-    }
-    if (backupKeyInput) {
-      backupKeyInput.addEventListener('input', e => {
-        localStorage.setItem('gemini_api_key_backup', e.target.value.trim());
-      });
-    }
+    backupKeyInput.value = localStorage.getItem('gemini_api_key_backup') || '';
+    backupKeyInput.addEventListener('input', e => localStorage.setItem('gemini_api_key_backup', e.target.value.trim()));
 
-    // ─── Settings Modal Handlers ──────────────────────────────────────────────
     function openSettingsModal() {
       vibrate();
-      $('settings-modal').classList.remove('hidden');
-    }
-
-    function closeSettingsModal() {
-      vibrate();
-      $('settings-modal').classList.add('hidden');
-      updateSettingsStatusUI();
+      openModal('settings-modal');
     }
 
     $('btn-open-settings').addEventListener('click', openSettingsModal);
-    $('btn-close-settings').addEventListener('click', closeSettingsModal);
+    $('btn-close-settings').addEventListener('click', () => { vibrate(); closeModal($('settings-modal')); });
     $('btn-save-settings').addEventListener('click', () => {
-      const key = $('api-key-input').value.trim();
-      localStorage.setItem('gemini_api_key', key);
-      const model = $('model-select').value;
-      localStorage.setItem('gemini_model', model);
-      const backupKey = $('api-key-backup-input').value.trim();
-      localStorage.setItem('gemini_api_key_backup', backupKey);
-      closeSettingsModal();
+      vibrate();
+      localStorage.setItem('gemini_api_key', $('api-key-input').value.trim());
+      localStorage.setItem('gemini_model', modelSelect.value);
+      localStorage.setItem('gemini_api_key_backup', backupKeyInput.value.trim());
+      closeModal($('settings-modal'));
     });
 
-    $('settings-modal').addEventListener('click', e => {
-      if (e.target === $('settings-modal')) closeSettingsModal();
+    document.querySelectorAll('.modal-overlay').forEach(ov => {
+      ov.addEventListener('click', e => { if (e.target === ov) closeModal(ov); });
     });
 
     function updateSettingsStatusUI() {
-      const key = (localStorage.getItem('gemini_api_key') || $('api-key-input')?.value || '').trim();
-      const badge = $('settings-badge');
-      if (badge) {
-        badge.className = key ? 'settings-btn-badge configured' : 'settings-btn-badge';
-      }
+      const key = (localStorage.getItem('gemini_api_key') || $('api-key-input').value || '').trim();
+      $('settings-badge').className = key ? 'settings-dot configured' : 'settings-dot';
     }
-
-    // Inicializar estado visual al cargar
     updateSettingsStatusUI();
 
+    function quotaKey(modelId, key) {
+      return 'quota_exhausted_' + modelId + (key ? '_' + key.slice(-6) : '');
+    }
     function isModelQuotaExhausted(modelId, key) {
-      try {
-        const keySuffix = key ? ('_' + key.slice(-6)) : '';
-        return localStorage.getItem('quota_exhausted_' + modelId + keySuffix) === new Date().toDateString();
-      } catch (e) {
-        return false;
-      }
+      try { return localStorage.getItem(quotaKey(modelId, key)) === new Date().toDateString(); } catch (e) { return false; }
     }
-
     function markModelQuotaExhausted(modelId, key) {
-      try {
-        const keySuffix = key ? ('_' + key.slice(-6)) : '';
-        localStorage.setItem('quota_exhausted_' + modelId + keySuffix, new Date().toDateString());
-      } catch (e) {}
+      try { localStorage.setItem(quotaKey(modelId, key), new Date().toDateString()); } catch (e) {}
     }
 
-    // ─── STEP 0: Upload (Camera vs Gallery vs Drag & Drop) ────────────────────
-    const btnCamera = $('btn-camera');
-    const btnGallery = $('btn-gallery');
+    // ─── STEP 0: Subir foto ──────────────────────────────────────────────────
     const cameraInput = $('camera-input');
     const galleryInput = $('gallery-input');
     const dropZone = $('drop-zone');
     const btnAnalyze = $('btn-analyze');
     const previewWrap = $('preview-wrap');
     const previewImg = $('preview-img');
-    const btnChangeImg = $('btn-change-img');
 
-    btnCamera.addEventListener('click', () => { vibrate(); cameraInput.click(); });
-    btnGallery.addEventListener('click', () => { vibrate(); galleryInput.click(); });
-    dropZone.addEventListener('click', () => { galleryInput.click(); });
-    btnChangeImg.addEventListener('click', () => { galleryInput.click(); });
+    $('btn-camera').addEventListener('click', () => { vibrate(); cameraInput.click(); });
+    $('btn-gallery').addEventListener('click', () => { vibrate(); galleryInput.click(); });
+    dropZone.addEventListener('click', () => galleryInput.click());
+    $('btn-change-img').addEventListener('click', () => galleryInput.click());
 
     cameraInput.addEventListener('change', () => { if (cameraInput.files[0]) handleFile(cameraInput.files[0]); });
     galleryInput.addEventListener('change', () => { if (galleryInput.files[0]) handleFile(galleryInput.files[0]); });
@@ -2031,56 +1694,74 @@
       if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
     });
 
+    function makeThumb(dataUrl) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const s = Math.min(1, 240 / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * s));
+            c.height = Math.max(1, Math.round(img.height * s));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.6));
+          } catch (e) {
+            resolve('');
+          }
+        };
+        img.onerror = () => resolve('');
+        img.src = dataUrl;
+      });
+    }
+
     function handleFile(file) {
       if (!file || !file.type.startsWith('image/')) {
-        showError('upload-error', 'Por favor selecciona un archivo de imagen válido.');
+        showError('upload-error', 'Selecciona un archivo de imagen.');
         return;
       }
       clearError('upload-error');
       imageMime = file.type;
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = async e => {
         imageBase64 = e.target.result.split(',')[1];
         previewImg.src = e.target.result;
         previewWrap.style.display = 'block';
         btnAnalyze.disabled = false;
-        vibrate(15);
+        vibrate(12);
+        pendingThumb = await makeThumb(e.target.result);
       };
       reader.readAsDataURL(file);
     }
 
-    btnAnalyze.addEventListener('click', analyzeTicket);
+    function getApiKey() {
+      return $('api-key-input').value.trim() || localStorage.getItem('gemini_api_key') || '';
+    }
 
-    async function analyzeTicket() {
+    btnAnalyze.addEventListener('click', async () => {
       vibrate();
-      const apiKey = $('api-key-input').value.trim() || localStorage.getItem('gemini_api_key');
+      const apiKey = getApiKey();
       if (!apiKey) {
-        showError('upload-error', 'Por favor ingresa tu clave API de Gemini en Ajustes ⚙️ para continuar.');
+        showError('upload-error', 'Falta tu clave de Gemini. Añádela en Ajustes.');
         openSettingsModal();
         return;
       }
-      if (!imageBase64) { showError('upload-error', 'Por favor toma o sube una foto del ticket primero.'); return; }
+      if (!imageBase64) { showError('upload-error', 'Primero haz o sube una foto del ticket.'); return; }
       clearError('upload-error');
       localStorage.setItem('gemini_api_key', apiKey);
       await callGemini(apiKey);
-    }
+    });
 
     async function callGemini(apiKey, attempt = 1, append = false, customBase64 = null, customMime = null, modelIndex = 0, keyIndex = 0) {
-      const primaryKey = apiKey || $('api-key-input').value.trim() || localStorage.getItem('gemini_api_key');
-      const backupKey = $('api-key-backup-input')?.value.trim() || localStorage.getItem('gemini_api_key_backup') || '';
+      const primaryKey = apiKey || getApiKey();
+      const backupKey = backupKeyInput.value.trim() || localStorage.getItem('gemini_api_key_backup') || '';
       const keysToTry = [primaryKey, backupKey].filter(Boolean);
       const currentApiKey = keysToTry[keyIndex] || primaryKey;
 
       const selectedPref = localStorage.getItem('gemini_model') || 'auto';
-      let candidateModels = [];
-
+      let candidateModels;
       if (selectedPref === 'auto') {
-        const nonExhausted = AVAILABLE_MODELS.map(m => m.id).filter(id => !isModelQuotaExhausted(id, currentApiKey));
-        const exhausted = AVAILABLE_MODELS.map(m => m.id).filter(id => isModelQuotaExhausted(id, currentApiKey));
-        candidateModels = [...nonExhausted, ...exhausted];
-        if (candidateModels.length === 0) {
-          candidateModels = AVAILABLE_MODELS.map(m => m.id);
-        }
+        const ids = AVAILABLE_MODELS.map(m => m.id);
+        candidateModels = [...ids.filter(id => !isModelQuotaExhausted(id, currentApiKey)), ...ids.filter(id => isModelQuotaExhausted(id, currentApiKey))];
       } else {
         candidateModels = [selectedPref, ...AVAILABLE_MODELS.map(m => m.id).filter(id => id !== selectedPref)];
       }
@@ -2088,15 +1769,13 @@
       const activeModelId = candidateModels[modelIndex] || candidateModels[0];
       const activeModelObj = AVAILABLE_MODELS.find(m => m.id === activeModelId) || { id: activeModelId, name: activeModelId };
 
-      showStep('loading');
+      setLoading(true);
       if (modelIndex > 0) {
-        $('spinner-text').textContent = `Procesando con ${activeModelObj.name} (respaldo tras agotar cuota)…`;
+        $('spinner-text').textContent = `Probando con ${activeModelObj.name}…`;
       } else if (attempt > 1) {
-        $('spinner-text').textContent = `Reintentando lectura… (intento ${attempt})`;
+        $('spinner-text').textContent = `Reintentando (intento ${attempt})…`;
       } else {
-        $('spinner-text').textContent = append
-          ? `Leyendo nuevo ticket con ${activeModelObj.name}…`
-          : `Leyendo tu ticket con ${activeModelObj.name}…`;
+        $('spinner-text').textContent = append ? 'Leyendo el nuevo ticket…' : 'Leyendo el ticket…';
       }
 
       const currentBase64 = customBase64 || imageBase64;
@@ -2120,12 +1799,7 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: prompt },
-                  { inlineData: { mimeType: currentMime, data: currentBase64 } }
-                ]
-              }],
+              contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: currentMime, data: currentBase64 } }] }],
               generationConfig: { temperature: 0.1 }
             })
           }
@@ -2138,13 +1812,10 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
             msg = err.error?.message || msg;
           } catch (e) {}
 
-          const isQuota = resp.status === 429 ||
-                          msg.toLowerCase().includes('quota') ||
-                          msg.toLowerCase().includes('exhausted') ||
-                          msg.toLowerCase().includes('limit');
+          const low = msg.toLowerCase();
+          const isQuota = resp.status === 429 || low.includes('quota') || low.includes('exhausted') || low.includes('limit');
           const isServerErr = resp.status === 503 || resp.status === 500;
 
-          // Quick burst limit (RPM): wait seconds and retry once
           const retryMatch = msg.match(/retry in ([\d.]+)s/i);
           const retrySec = retryMatch ? Math.ceil(parseFloat(retryMatch[1])) : null;
           if (retrySec && retrySec <= 12 && attempt <= 2) {
@@ -2152,26 +1823,23 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
             return callGemini(apiKey, attempt + 1, append, customBase64, customMime, modelIndex, keyIndex);
           }
 
-          // If daily quota exhausted or server error, switch to next fallback model
           if (isQuota || isServerErr) {
             if (isQuota) markModelQuotaExhausted(activeModelId, currentApiKey);
 
             if (modelIndex + 1 < candidateModels.length) {
-              const nextModelId = candidateModels[modelIndex + 1];
-              const nextModelObj = AVAILABLE_MODELS.find(m => m.id === nextModelId) || { name: nextModelId };
-              $('spinner-text').textContent = `⚠️ Cuota diaria alcanzada en ${activeModelObj.name}. Cambiando a ${nextModelObj.name}…`;
+              const nextModelObj = AVAILABLE_MODELS.find(m => m.id === candidateModels[modelIndex + 1]) || { name: candidateModels[modelIndex + 1] };
+              $('spinner-text').textContent = `Cuota agotada en ${activeModelObj.name}. Pasando a ${nextModelObj.name}…`;
               await new Promise(r => setTimeout(r, 1200));
               return callGemini(apiKey, 1, append, customBase64, customMime, modelIndex + 1, keyIndex);
             }
 
-            // If all models failed on this key, try backup key if configured
             if (keyIndex + 1 < keysToTry.length) {
-              $('spinner-text').textContent = `⚠️ Cuotas agotadas en la clave principal. Probando con tu 2ª Clave de Reserva…`;
+              $('spinner-text').textContent = 'Cuotas agotadas en la clave principal. Probando la de reserva…';
               await new Promise(r => setTimeout(r, 1200));
               return callGemini(apiKey, 1, append, customBase64, customMime, 0, keyIndex + 1);
             }
 
-            throw new Error(`Has alcanzado el límite diario en todos los modelos gratuitos (${candidateModels.join(', ')}). Las cuotas se reinician a medianoche (hora del Pacífico). Puedes esperar o crear otro proyecto gratis en Google AI Studio.`);
+            throw new Error(`Se ha alcanzado el límite diario en todos los modelos (${candidateModels.join(', ')}). Las cuotas se reinician a medianoche, hora del Pacífico.`);
           }
 
           throw new Error(msg);
@@ -2183,42 +1851,38 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
 
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length === 0) {
-          throw new Error('No se detectaron artículos en la foto. Intenta con una imagen más nítida.');
+          throw new Error('No se ha encontrado ningún artículo. Prueba con una foto más nítida.');
         }
 
-        // Sanitize extracted items
-        const newExtractedItems = parsed.map(it => ({
+        const newItems = parsed.map(it => ({
           qty: Math.max(1, parseInt(it.quantity || it.qty, 10) || 1),
           name: String(it.name || 'Artículo').trim(),
           price: parseFloat(it.price) || 0
         }));
 
-        if (append) {
-          syncItemsFromDOM();
-          items.push(...newExtractedItems);
+        const notice = $('fallback-notice-banner');
+        if (modelIndex > 0 || keyIndex > 0) {
+          notice.textContent = `Leído con ${activeModelObj.name}${keyIndex > 0 ? ' (clave de reserva)' : ''} porque se agotó la cuota del modelo principal. Revisa los importes.`;
+          notice.style.display = 'block';
         } else {
-          items = newExtractedItems;
+          notice.style.display = 'none';
         }
 
-        // Show notice banner on Step 1 if fallback was utilized
-        const noticeBanner = $('fallback-notice-banner');
-        if (noticeBanner) {
-          if (modelIndex > 0 || keyIndex > 0) {
-            noticeBanner.style.display = 'flex';
-            let txt = `<span>ℹ️ <strong>Cuota diaria de 2.5 alcanzada:</strong> Tu ticket se procesó con éxito usando <strong>${activeModelObj.name}</strong>`;
-            if (keyIndex > 0) txt += ` (con tu 2ª clave de reserva)`;
-            txt += `.</span>`;
-            noticeBanner.innerHTML = txt;
-          } else {
-            noticeBanner.style.display = 'none';
-          }
+        setLoading(false);
+        if (append) {
+          items.push(...newItems);
+          renderStep(1);
+          persistSoon();
+        } else {
+          resetTicketState();
+          items = newItems;
+          imageThumb = pendingThumb;
+          goTo(1);
         }
-
-        buildItemsStep();
-        showStep(1);
       } catch (err) {
-        showStep(append ? 1 : 0);
-        showError(append ? 'items-error' : 'upload-error', '⚠️ ' + err.message);
+        setLoading(false);
+        renderStep(currentStep);
+        showError(append ? 'items-error' : 'upload-error', err.message);
       }
     }
 
@@ -2226,32 +1890,50 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
       return new Promise(resolve => {
         const el = $('spinner-text');
         let remaining = seconds;
-        el.textContent = `Límite temporal alcanzado — reintentando en ${remaining}s…`;
+        el.textContent = `Límite temporal. Reintentando en ${remaining} s…`;
         const iv = setInterval(() => {
           remaining--;
           if (remaining <= 0) { clearInterval(iv); resolve(); }
-          else el.textContent = `Límite temporal alcanzado — reintentando en ${remaining}s…`;
+          else el.textContent = `Límite temporal. Reintentando en ${remaining} s…`;
         }, 1000);
       });
     }
 
-    // ─── STEP 1: Review items & Live Total ───────────────────────────────────
-    function updateStep1Total() {
-      const sum = items.reduce((acc, it) => acc + (parseFloat(it.price) || 0), 0);
-      $('step1-total-amount').textContent = fmt(sum);
+    // ─── Reindexado al borrar artículos o personas ──────────────────────────
+    function removeItemAt(i) {
+      const shift = obj => {
+        const out = {};
+        Object.keys(obj).forEach(k => {
+          const n = +k;
+          if (n < i) out[n] = obj[k];
+          else if (n > i) out[n - 1] = obj[k];
+        });
+        return out;
+      };
+      items.splice(i, 1);
+      assignments = shift(assignments);
+      itemModes = shift(itemModes);
+      unitAssignments = shift(unitAssignments);
     }
 
-    function syncItemsFromDOM() {
-      const rows = $('items-list').querySelectorAll('.item-row');
-      rows.forEach((row, idx) => {
-        if (items[idx]) {
-          const qVal = parseInt(row.querySelector('.item-qty-input')?.value, 10);
-          items[idx].qty = isNaN(qVal) || qVal < 1 ? 1 : qVal;
-          items[idx].name = row.querySelector('.item-name')?.value || '';
-          const pVal = parseFloat(row.querySelector('.item-price-input')?.value);
-          items[idx].price = isNaN(pVal) ? 0 : pVal;
-        }
+    // keep: índices antiguos de las personas que se quedan, en su nuevo orden
+    function remapParticipants(keep) {
+      const map = {};
+      keep.forEach((oldIdx, newIdx) => { map[oldIdx] = newIdx; });
+      Object.keys(assignments).forEach(k => {
+        const a = assignments[k];
+        const out = {};
+        Object.keys(a).forEach(p => { if (map[p] !== undefined) out[map[p]] = a[p]; });
+        assignments[k] = out;
       });
+      Object.keys(unitAssignments).forEach(k => {
+        unitAssignments[k] = unitAssignments[k].map(arr => arr.filter(p => map[p] !== undefined).map(p => map[p]));
+      });
+    }
+
+    // ─── STEP 1: Revisar artículos ───────────────────────────────────────────
+    function updateStep1Total() {
+      $('step1-total-amount').textContent = fmt(items.reduce((s, it) => s + priceOf(it), 0));
     }
 
     function buildItemsStep() {
@@ -2264,63 +1946,44 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
     function makeItemRow(it, i) {
       const row = document.createElement('div');
       row.className = 'item-row';
-      row.dataset.idx = i;
       row.innerHTML = `
-        <div class="item-qty-wrap" title="Cantidad de unidades">
-          <input type="number" min="1" step="1" class="item-qty-input" value="${it.qty || 1}" />
-          <span class="item-qty-label">u.</span>
-        </div>
+        <input type="number" min="1" step="1" inputmode="numeric" class="item-qty-input" value="${qtyOf(it)}" aria-label="Unidades" />
         <div class="item-name-wrap">
-          <input type="text" class="item-name" value="${escHtml(it.name)}" placeholder="Nombre del artículo" />
-          <span class="unit-calc-hint" id="unit-calc-${i}"></span>
+          <input type="text" class="item-name" value="${escHtml(it.name)}" placeholder="Artículo" />
+          <span class="unit-calc-hint"></span>
         </div>
-        <div class="item-price-wrap">
-          <span class="item-price-prefix">€</span>
-          <input type="number" step="0.01" min="0" class="item-price-input" value="${(Number(it.price) || 0).toFixed(2)}" placeholder="0.00" />
-        </div>
-        <button type="button" class="btn-danger-sm btn-del-item" title="Eliminar artículo">✕</button>
+        <input type="number" step="0.01" min="0" inputmode="decimal" class="item-price-input" value="${priceOf(it).toFixed(2)}" placeholder="0.00" aria-label="Importe" />
+        <button type="button" class="btn-x" aria-label="Eliminar artículo">×</button>
       `;
 
       const qtyInp = row.querySelector('.item-qty-input');
       const nameInp = row.querySelector('.item-name');
       const priceInp = row.querySelector('.item-price-input');
-      const delBtn = row.querySelector('.btn-del-item');
-      const unitHint = row.querySelector(`#unit-calc-${i}`);
+      const hint = row.querySelector('.unit-calc-hint');
 
       function updateUnitHint() {
         const q = Math.max(1, parseInt(qtyInp.value, 10) || 1);
         const p = parseFloat(priceInp.value) || 0;
-        if (q > 1) {
-          unitHint.style.display = 'block';
-          unitHint.textContent = `(${fmt(p / q)} por unidad)`;
-        } else {
-          unitHint.style.display = 'none';
-        }
+        hint.style.display = q > 1 ? 'block' : 'none';
+        hint.textContent = q > 1 ? `${fmt(p / q)} / ud` : '';
       }
       updateUnitHint();
 
-      // Real-time synchronization to state
-      nameInp.addEventListener('input', () => {
-        items[i].name = nameInp.value;
-      });
-
+      nameInp.addEventListener('input', () => { items[i].name = nameInp.value; });
       qtyInp.addEventListener('input', () => {
         const q = parseInt(qtyInp.value, 10);
         items[i].qty = isNaN(q) || q < 1 ? 1 : q;
         updateUnitHint();
       });
-
       priceInp.addEventListener('input', () => {
         const p = parseFloat(priceInp.value);
         items[i].price = isNaN(p) ? 0 : p;
         updateUnitHint();
         updateStep1Total();
       });
-
-      delBtn.addEventListener('click', () => {
+      row.querySelector('.btn-x').addEventListener('click', () => {
         vibrate();
-        syncItemsFromDOM();
-        items.splice(i, 1);
+        removeItemAt(i);
         buildItemsStep();
       });
 
@@ -2329,132 +1992,69 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
 
     $('add-item-btn').addEventListener('click', () => {
       vibrate();
-      syncItemsFromDOM();
-      items.push({ qty: 1, name: '', price: 0.00 });
+      items.push({ qty: 1, name: '', price: 0 });
       buildItemsStep();
       const rows = $('items-list').querySelectorAll('.item-row');
-      if (rows.length > 0) {
-        rows[rows.length - 1].querySelector('.item-name').focus();
-      }
+      rows[rows.length - 1]?.querySelector('.item-name').focus();
     });
 
-    // ─── Multi-Ticket Handlers ───────────────────────────────────────────────
-    const btnAddTicket = $('btn-add-ticket');
-    const appendModal = $('append-ticket-modal');
+    // Otro ticket
     const appendCameraInput = $('append-camera-input');
     const appendGalleryInput = $('append-gallery-input');
-    const btnAppendCamera = $('btn-append-camera');
-    const btnAppendGallery = $('btn-append-gallery');
-    const btnAppendCancel = $('btn-append-cancel');
 
-    btnAddTicket.addEventListener('click', () => {
-      vibrate();
-      syncItemsFromDOM();
-      appendModal.classList.remove('hidden');
-    });
+    $('btn-add-ticket').addEventListener('click', () => { vibrate(); openModal('append-ticket-modal'); });
+    $('btn-append-camera').addEventListener('click', () => { vibrate(); closeModal($('append-ticket-modal')); appendCameraInput.click(); });
+    $('btn-append-gallery').addEventListener('click', () => { vibrate(); closeModal($('append-ticket-modal')); appendGalleryInput.click(); });
+    $('btn-append-cancel').addEventListener('click', () => { vibrate(); closeModal($('append-ticket-modal')); });
 
-    btnAppendCamera.addEventListener('click', () => {
-      vibrate();
-      appendModal.classList.add('hidden');
-      appendCameraInput.click();
-    });
+    appendCameraInput.addEventListener('change', () => { if (appendCameraInput.files[0]) handleAppendFile(appendCameraInput.files[0]); appendCameraInput.value = ''; });
+    appendGalleryInput.addEventListener('change', () => { if (appendGalleryInput.files[0]) handleAppendFile(appendGalleryInput.files[0]); appendGalleryInput.value = ''; });
 
-    btnAppendGallery.addEventListener('click', () => {
-      vibrate();
-      appendModal.classList.add('hidden');
-      appendGalleryInput.click();
-    });
-
-    btnAppendCancel.addEventListener('click', () => {
-      vibrate();
-      appendModal.classList.add('hidden');
-    });
-
-    appendCameraInput.addEventListener('change', () => {
-      if (appendCameraInput.files[0]) handleAppendFile(appendCameraInput.files[0]);
-    });
-
-    appendGalleryInput.addEventListener('change', () => {
-      if (appendGalleryInput.files[0]) handleAppendFile(appendGalleryInput.files[0]);
-    });
-
-    async function handleAppendFile(file) {
+    function handleAppendFile(file) {
       if (!file || !file.type.startsWith('image/')) return;
-      const apiKey = $('api-key-input').value.trim() || localStorage.getItem('gemini_api_key');
+      const apiKey = getApiKey();
       if (!apiKey) {
-        showError('items-error', 'Por favor ingresa tu API Key en la pantalla de inicio.');
+        showError('items-error', 'Falta tu clave de Gemini. Añádela en Ajustes.');
+        openSettingsModal();
         return;
       }
       clearError('items-error');
       const reader = new FileReader();
       reader.onload = async e => {
-        const appendBase64 = e.target.result.split(',')[1];
-        const appendMime = file.type;
-        await callGemini(apiKey, 1, true, appendBase64, appendMime);
+        await callGemini(apiKey, 1, true, e.target.result.split(',')[1], file.type);
       };
       reader.readAsDataURL(file);
     }
 
-    // Botón Atrás en el Paso 1 con confirmación para no perder el ticket
-    $('btn-back-0').addEventListener('click', () => {
-      vibrate();
-      showConfirmModal({
-        icon: '⚠️',
-        title: '¿Volver al inicio?',
-        desc: 'Si regresas a la pantalla inicial se descartará el ticket analizado y tendrás que volver a tomar la foto.',
-        confirmText: 'Sí, volver al inicio',
-        onConfirm: () => {
-          showStep(0);
-        }
-      });
-    });
-
     $('btn-to-participants').addEventListener('click', () => {
       vibrate();
       clearError('items-error');
-      syncItemsFromDOM();
       if (items.length === 0) {
-        showError('items-error', 'Añade al menos un artículo para continuar.');
+        showError('items-error', 'Añade al menos un artículo.');
         return;
       }
-      buildParticipantsStep();
-      showStep(2);
+      goTo(2);
     });
 
-    // ─── STEP 2: Participants (localStorage persistence) ──────────────────────
+    // ─── STEP 2: Personas ────────────────────────────────────────────────────
     function getStoredParticipants() {
-      try {
-        const raw = localStorage.getItem('saved_participants');
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
+      try { return JSON.parse(localStorage.getItem('saved_participants')); } catch (e) { return null; }
     }
 
-    function saveStoredParticipants(list) {
-      try {
-        const names = list.map(n => n.trim()).filter(Boolean);
-        localStorage.setItem('saved_participants', JSON.stringify(names));
-      } catch (e) {}
+    function saveStoredParticipants(names) {
+      try { localStorage.setItem('saved_participants', JSON.stringify(names.map(n => n.trim()).filter(Boolean))); } catch (e) {}
     }
 
     function getFrequentPool() {
-      try {
-        const raw = localStorage.getItem('frequent_friends_pool');
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem('frequent_friends_pool')) || []; } catch (e) { return []; }
     }
 
     function addToFrequentPool(names) {
       try {
-        let pool = getFrequentPool();
+        const pool = getFrequentPool();
         names.forEach(name => {
           const clean = name.trim();
-          if (clean && !pool.some(p => p.toLowerCase() === clean.toLowerCase())) {
-            pool.push(clean);
-          }
+          if (clean && !pool.some(p => p.toLowerCase() === clean.toLowerCase())) pool.push(clean);
         });
         localStorage.setItem('frequent_friends_pool', JSON.stringify(pool));
       } catch (e) {}
@@ -2463,11 +2063,7 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
     function buildParticipantsStep() {
       if (participants.length === 0) {
         const saved = getStoredParticipants();
-        if (saved && Array.isArray(saved) && saved.length > 0) {
-          participants = saved.map(name => ({ name }));
-        } else {
-          participants = [{ name: 'Yo' }, { name: 'Amigo 1' }];
-        }
+        participants = Array.isArray(saved) && saved.length ? saved.map(name => ({ name })) : [{ name: 'Yo' }, { name: '' }];
       }
       renderParticipants();
     }
@@ -2478,63 +2074,60 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
       participants.forEach((p, i) => {
         const row = document.createElement('div');
         row.className = 'participant-row';
+
         const badge = document.createElement('div');
         badge.className = `p-badge ${COLORS[i % COLORS.length]}`;
-        badge.textContent = p.name ? INITIALS(p.name) : (i + 1);
-        
+        badge.textContent = p.name ? INITIALS(p.name) : i + 1;
+
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.value = p.name;
         inp.placeholder = `Persona ${i + 1}`;
         inp.addEventListener('input', () => {
           participants[i].name = inp.value;
-          badge.textContent = inp.value ? INITIALS(inp.value) : (i + 1);
+          badge.textContent = inp.value ? INITIALS(inp.value) : i + 1;
           renderFrequentChips();
         });
 
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'btn-danger-sm';
-        del.textContent = '✕';
-        del.title = 'Eliminar persona';
-        del.addEventListener('click', () => {
-          vibrate();
-          participants.splice(i, 1);
-          renderParticipants();
-        });
-
         row.append(badge, inp);
-        if (participants.length > 1) row.appendChild(del);
+
+        if (participants.length > 1) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn-x';
+          del.textContent = '×';
+          del.setAttribute('aria-label', 'Quitar persona');
+          del.addEventListener('click', () => {
+            vibrate();
+            remapParticipants(participants.map((_, k) => k).filter(k => k !== i));
+            participants.splice(i, 1);
+            renderParticipants();
+          });
+          row.appendChild(del);
+        }
         list.appendChild(row);
       });
       renderFrequentChips();
     }
 
     function renderFrequentChips() {
-      const pool = getFrequentPool();
-      const currentNames = participants.map(p => (p.name || '').trim().toLowerCase());
-      const available = pool.filter(name => !currentNames.includes(name.toLowerCase()));
-
+      const current = participants.map(p => (p.name || '').trim().toLowerCase());
+      const available = getFrequentPool().filter(name => !current.includes(name.toLowerCase()));
       const wrap = $('frequent-p-wrap');
       const container = $('frequent-p-chips');
-
-      if (!wrap || !container) return;
-
-      if (available.length === 0) {
-        wrap.style.display = 'none';
-        return;
-      }
-
+      if (!available.length) { wrap.style.display = 'none'; return; }
       wrap.style.display = 'block';
       container.innerHTML = '';
       available.forEach(name => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'frequent-chip-btn';
-        btn.innerHTML = `<span>+ ${escHtml(name)}</span>`;
+        btn.textContent = `+ ${name}`;
         btn.addEventListener('click', () => {
           vibrate();
-          participants.push({ name });
+          const emptyIdx = participants.findIndex(p => !p.name.trim());
+          if (emptyIdx >= 0) participants[emptyIdx].name = name;
+          else participants.push({ name });
           renderParticipants();
         });
         container.appendChild(btn);
@@ -2548,32 +2141,29 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
       $('participants-list').lastElementChild.querySelector('input').focus();
     });
 
-    $('btn-back-1').addEventListener('click', () => { vibrate(); showStep(1); });
-
-    $('btn-to-assign').addEventListener('click', () => {
-      vibrate();
+    // Limpia nombres vacíos y guarda la lista. Devuelve false si no hay nadie.
+    function commitParticipants() {
       clearError('p-error');
-      const validParticipants = participants
-        .map(p => ({ name: p.name.trim() }))
-        .filter(p => p.name.length > 0);
-
-      if (validParticipants.length < 1) {
-        showError('p-error', 'Ingresa el nombre de al menos una persona.');
-        return;
+      const keep = participants.map((p, k) => (p.name.trim() ? k : -1)).filter(k => k >= 0);
+      if (!keep.length) {
+        showError('p-error', 'Escribe al menos un nombre.');
+        return false;
       }
-      participants = validParticipants;
-
-      // Persistir automáticamente en localStorage y actualizar amigos frecuentes
+      remapParticipants(keep);
+      participants = keep.map(k => ({ name: participants[k].name.trim() }));
       const names = participants.map(p => p.name);
       saveStoredParticipants(names);
       addToFrequentPool(names);
+      return true;
+    }
 
-      buildAssignStep();
-      showStep(3);
+    $('btn-to-assign').addEventListener('click', () => {
+      vibrate();
+      if (commitParticipants()) goTo(3);
     });
 
-    // ─── STEP 3: Assign Items (Cards View & Table View) ─────────────────────
-    let currentAssignView = localStorage.getItem('assign_view') || 'cards';
+    // ─── STEP 3: Reparto ─────────────────────────────────────────────────────
+    let currentAssignView = localStorage.getItem('assign_view') === 'table' ? 'table' : 'cards';
 
     $('btn-view-cards').addEventListener('click', () => {
       vibrate();
@@ -2589,627 +2179,456 @@ Format: [{"name": "Item name", "quantity": 1, "price": 0.00}, ...]
       renderAssignView();
     });
 
+    function modeOf(i) {
+      const q = qtyOf(items[i]);
+      if (q === 1) return 'equal';
+      return itemModes[i] || 'units';
+    }
+
+    // Normaliza el estado de reparto con los artículos y personas actuales.
+    // Por defecto nadie está marcado.
     function buildAssignStep() {
-      const newAssignments = {};
       items.forEach((it, i) => {
-        newAssignments[i] = {};
-        const itQty = Math.max(1, parseInt(it.qty, 10) || 1);
+        const q = qtyOf(it);
+        itemModes[i] = modeOf(i);
+        const a = assignments[i] || {};
+        Object.keys(a).forEach(p => { if (+p >= participants.length) delete a[p]; });
+        participants.forEach((_, pi) => { if (a[pi] === undefined) a[pi] = 0; });
+        assignments[i] = a;
 
-        if (!itemModes[i]) {
-          itemModes[i] = itQty === 1 ? 'equal' : 'units';
-        }
-        const mode = itemModes[i];
-
-        participants.forEach((_, pi) => {
-          if (assignments[i] && assignments[i][pi] !== undefined) {
-            newAssignments[i][pi] = assignments[i][pi];
-          } else {
-            newAssignments[i][pi] = mode === 'equal' ? 1 : 0;
-          }
-        });
+        let ua = (unitAssignments[i] || []).slice(0, q).map(arr => arr.filter(p => p < participants.length));
+        while (ua.length < q) ua.push([]);
+        unitAssignments[i] = ua;
       });
-      assignments = newAssignments;
+      Object.keys(assignments).forEach(k => { if (+k >= items.length) delete assignments[k]; });
+      Object.keys(itemModes).forEach(k => { if (+k >= items.length) delete itemModes[k]; });
+      Object.keys(unitAssignments).forEach(k => { if (+k >= items.length) delete unitAssignments[k]; });
       renderAssignView();
     }
 
     function renderAssignView() {
-      if (currentAssignView === 'cards') {
-        $('assign-cards-wrap').classList.remove('hidden');
-        $('assign-table-wrap').classList.add('hidden');
-        $('btn-view-cards').classList.add('active');
-        $('btn-view-table').classList.remove('active');
-        buildCardsView();
+      const cards = currentAssignView === 'cards';
+      $('assign-cards-wrap').classList.toggle('hidden', !cards);
+      $('assign-table-wrap').classList.toggle('hidden', cards);
+      $('btn-view-cards').classList.toggle('on', cards);
+      $('btn-view-table').classList.toggle('on', !cards);
+      if (cards) buildCardsView(); else buildTableView();
+    }
+
+    function itemStatus(i) {
+      const it = items[i];
+      const q = qtyOf(it);
+      const mode = modeOf(i);
+      const a = assignments[i] || {};
+      if (mode === 'equal') {
+        const n = participants.filter((_, pi) => (a[pi] || 0) > 0).length;
+        return n > 0
+          ? { cls: 'ok', text: n === 1 ? '1 persona' : `${n} pers. · ${fmt(priceOf(it) / n)} c/u` }
+          : { cls: 'err', text: 'Sin asignar' };
+      }
+      if (mode === 'units') {
+        const total = participants.reduce((s, _, pi) => s + (Number(a[pi]) || 0), 0);
+        if (total === q) return { cls: 'ok', text: `${total}/${q} uds` };
+        if (total === 0) return { cls: 'err', text: 'Sin asignar' };
+        if (total < q) return { cls: 'warn', text: `${total}/${q} · faltan ${q - total}` };
+        return { cls: 'err', text: `${total}/${q} · sobran ${total - q}` };
+      }
+      const covered = (unitAssignments[i] || []).filter(arr => arr.length > 0).length;
+      if (covered === q) return { cls: 'ok', text: `${q}/${q} uds` };
+      if (covered === 0) return { cls: 'err', text: 'Sin asignar' };
+      return { cls: 'warn', text: `${covered}/${q} · faltan ${q - covered}` };
+    }
+
+    function modeSeg(i, mode) {
+      const opt = (m, label) => `<button type="button" class="${mode === m ? 'on' : ''}" data-act="mode" data-mode="${m}" data-i="${i}">${label}</button>`;
+      return `<div class="seg">${opt('equal', 'Compartido')}${opt('units', 'Por uds')}${opt('perunit', 'Ud. a ud.')}</div>`;
+    }
+
+    function personChip(p, pi, on, attrs) {
+      return `<button type="button" class="pchip ${on ? 'on' : ''}" ${attrs}>
+        <span class="p-badge mini ${COLORS[pi % COLORS.length]}">${escHtml(INITIALS(p.name))}</span>${escHtml(p.name)}
+      </button>`;
+    }
+
+    function cardHtml(i) {
+      const it = items[i];
+      const q = qtyOf(it);
+      const price = priceOf(it);
+      const unit = price / q;
+      const mode = modeOf(i);
+      const a = assignments[i];
+      const st = itemStatus(i);
+
+      let h = `
+        <div class="ai-top">
+          <div class="ai-name">${escHtml(it.name) || '<span style="color:var(--muted)">Sin nombre</span>'}</div>
+          <div class="ai-price">${fmt(price)}</div>
+        </div>
+        <div class="ai-meta">${q > 1 ? `${q} uds · ${fmt(unit)}/ud` : '1 ud'}</div>
+        <div class="ai-bar">
+          ${q > 1 ? modeSeg(i, mode) : ''}
+          <span class="pill ${st.cls}">${st.text}</span>
+          ${mode === 'equal' ? `<span class="ai-quick">
+            <button type="button" class="btn-mini" data-act="all" data-i="${i}">Todos</button>
+            <button type="button" class="btn-mini" data-act="none" data-i="${i}">Nadie</button>
+          </span>` : ''}
+        </div>`;
+
+      if (mode === 'equal') {
+        h += `<div class="chips">${participants.map((p, pi) =>
+          personChip(p, pi, (a[pi] || 0) > 0, `data-act="toggle" data-i="${i}" data-pi="${pi}"`)).join('')}</div>`;
+      } else if (mode === 'units') {
+        h += `<div class="unit-rows">${participants.map((p, pi) => `
+          <div class="unit-row">
+            <div class="who"><span class="p-badge mini ${COLORS[pi % COLORS.length]}">${escHtml(INITIALS(p.name))}</span>${escHtml(p.name)}</div>
+            <div class="stepper">
+              <button type="button" data-act="dec" data-i="${i}" data-pi="${pi}" aria-label="Menos">−</button>
+              <span class="val">${a[pi] || 0}</span>
+              <button type="button" data-act="inc" data-i="${i}" data-pi="${pi}" aria-label="Más">+</button>
+            </div>
+          </div>`).join('')}</div>`;
       } else {
-        $('assign-cards-wrap').classList.add('hidden');
-        $('assign-table-wrap').classList.remove('hidden');
-        $('btn-view-cards').classList.remove('active');
-        $('btn-view-table').classList.add('active');
+        const ua = unitAssignments[i];
+        h += ua.map((sel, u) => `
+          <div class="unit-block ${sel.length ? 'filled' : ''}">
+            <div class="unit-head">
+              <span>Ud. ${u + 1} · ${fmt(unit)}${sel.length > 1 ? ` · ${fmt(unit / sel.length)} c/u` : ''}</span>
+              ${u > 0 ? `<button type="button" class="btn-mini" data-act="copyprev" data-i="${i}" data-u="${u}">= anterior</button>` : ''}
+            </div>
+            <div class="chips">${participants.map((p, pi) =>
+              personChip(p, pi, sel.includes(pi), `data-act="unit" data-i="${i}" data-u="${u}" data-pi="${pi}"`)).join('')}</div>
+          </div>`).join('');
+      }
+      return h;
+    }
+
+    function buildCardsView() {
+      const wrap = $('assign-cards-wrap');
+      wrap.innerHTML = items.map((_, i) => `<div class="assign-item" id="card-item-${i}">${cardHtml(i)}</div>`).join('');
+    }
+
+    function buildTableView() {
+      const wrapEl = $('assign-table-wrap');
+      const scrollLeft = wrapEl.scrollLeft;
+      const table = $('assign-table');
+
+      const equalIdx = items.map((_, i) => i).filter(i => modeOf(i) === 'equal');
+
+      let h = '<thead><tr><th class="col-item">Artículo</th><th class="col-price">Importe</th>';
+      participants.forEach((p, pi) => {
+        h += `<th><span class="p-badge mini ${COLORS[pi % COLORS.length]}" style="margin:0 auto 3px;">${escHtml(INITIALS(p.name))}</span>${escHtml(p.name)}</th>`;
+      });
+      h += '</tr></thead><tbody>';
+
+      if (equalIdx.length) {
+        h += '<tr class="select-all-row"><td class="col-item" colspan="2">Todos los compartidos</td>';
+        participants.forEach((_, pi) => {
+          const all = equalIdx.every(i => (assignments[i][pi] || 0) > 0);
+          h += `<td><input type="checkbox" class="cb" data-act="colall" data-pi="${pi}" ${all ? 'checked' : ''} /></td>`;
+        });
+        h += '</tr>';
+      }
+
+      items.forEach((it, i) => {
+        const q = qtyOf(it);
+        const mode = modeOf(i);
+        const st = itemStatus(i);
+        h += `<tr><td class="col-item">
+            <div class="ai-name" style="font-size:0.9rem;">${escHtml(it.name) || 'Sin nombre'}</div>
+            <div class="ai-meta">${q > 1 ? `${q} uds · ${fmt(priceOf(it) / q)}/ud` : '1 ud'}</div>
+            <div class="ai-bar">${q > 1 ? modeSeg(i, mode) : ''}<span class="pill ${st.cls}">${st.text}</span></div>
+          </td><td class="col-price">${fmt(priceOf(it))}</td>`;
+
+        participants.forEach((_, pi) => {
+          if (mode === 'equal') {
+            h += `<td><input type="checkbox" class="cb" data-act="toggle" data-i="${i}" data-pi="${pi}" ${(assignments[i][pi] || 0) > 0 ? 'checked' : ''} /></td>`;
+          } else if (mode === 'units') {
+            h += `<td><div class="stepper">
+                <button type="button" data-act="dec" data-i="${i}" data-pi="${pi}">−</button>
+                <span class="val">${assignments[i][pi] || 0}</span>
+                <button type="button" data-act="inc" data-i="${i}" data-pi="${pi}">+</button>
+              </div></td>`;
+          } else {
+            h += `<td><div class="ut-wrap">${unitAssignments[i].map((sel, u) =>
+              `<button type="button" class="ut ${sel.includes(pi) ? 'on' : ''}" data-act="unit" data-i="${i}" data-u="${u}" data-pi="${pi}" title="Unidad ${u + 1}">${u + 1}</button>`).join('')}</div></td>`;
+          }
+        });
+        h += '</tr>';
+      });
+      h += '</tbody>';
+
+      table.innerHTML = h;
+      wrapEl.scrollLeft = scrollLeft;
+    }
+
+    function setMode(i, mode) {
+      if (modeOf(i) === mode) return;
+      itemModes[i] = mode;
+      if (mode === 'equal') {
+        participants.forEach((_, pi) => { assignments[i][pi] = (assignments[i][pi] || 0) > 0 ? 1 : 0; });
+      }
+    }
+
+    function refreshAssignItem(i) {
+      if (currentAssignView === 'cards') {
+        const el = $(`card-item-${i}`);
+        if (el) el.innerHTML = cardHtml(i);
+      } else {
         buildTableView();
       }
     }
 
-    // ─── VISTA TARJETAS (Mobile-First, sin scroll horizontal) ────────────────
-    function buildCardsView() {
-      const container = $('assign-cards-wrap');
-      container.innerHTML = '';
+    function onAssignAction(e) {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      vibrate();
+      const i = +b.dataset.i;
+      const pi = +b.dataset.pi;
+      const u = +b.dataset.u;
 
-      items.forEach((it, i) => {
-        const itQty = Math.max(1, parseInt(it.qty, 10) || 1);
-        const itPrice = parseFloat(it.price) || 0;
-        const unitPrice = itPrice / itQty;
-        const mode = itemModes[i] || (itQty === 1 ? 'equal' : 'units');
-
-        const card = document.createElement('div');
-        card.className = 'assign-card-item';
-        card.id = `card-item-${i}`;
-
-        let html = `
-          <div class="assign-card-top">
-            <div>
-              <div class="assign-card-title">${escHtml(it.name)}</div>
-              <div class="badge-units" style="margin-top:2px;">
-                ${itQty} ${itQty > 1 ? 'unidades' : 'unidad'} · ${fmt(unitPrice)} c/u
-              </div>
-            </div>
-            <div class="assign-card-price">${fmt(itPrice)}</div>
-          </div>
-
-          <div class="assign-card-subbar">
-            <div class="assign-card-sub-left">
-              ${itQty > 1 ? `
-                <button type="button" class="btn-mode-toggle ${mode === 'equal' ? 'mode-equal' : 'mode-units'}" data-item="${i}">
-                  ${mode === 'equal' ? '👥 A partes iguales' : '🔢 Por unidades'}
-                </button>
-              ` : ''}
-              <span class="assign-status-pill" id="card-status-pill-${i}"></span>
-            </div>
-            ${mode === 'equal' ? `
-              <div class="card-quick-actions">
-                <button type="button" class="btn-quick-chip" data-action="all" data-item="${i}">Todos</button>
-                <button type="button" class="btn-quick-chip" data-action="none" data-item="${i}">Nadie</button>
-              </div>
-            ` : ''}
-          </div>
-        `;
-
-        if (mode === 'equal') {
-          // Chips táctiles para marcar con 1 toque
-          html += `<div class="person-chips-container">`;
-          participants.forEach((p, pi) => {
-            const isChecked = (assignments[i][pi] || 0) > 0;
-            const colorClass = COLORS[pi % COLORS.length];
-            html += `
-              <button type="button" class="person-chip-btn ${isChecked ? 'selected' : ''}" data-item="${i}" data-pi="${pi}">
-                <div class="p-badge-mini ${colorClass}">${INITIALS(p.name)}</div>
-                <span class="chip-name">${escHtml(p.name)}</span>
-                <span class="chip-check-icon">${isChecked ? '✓' : '+'}</span>
-              </button>
-            `;
-          });
-          html += `</div>`;
-        } else {
-          // Lista vertical de unidades
-          html += `<div class="person-units-container">`;
-          participants.forEach((p, pi) => {
-            const count = assignments[i][pi] || 0;
-            const colorClass = COLORS[pi % COLORS.length];
-            html += `
-              <div class="person-unit-item">
-                <div class="person-unit-identity">
-                  <div class="p-badge-mini ${colorClass}">${INITIALS(p.name)}</div>
-                  <span>${escHtml(p.name)}</span>
-                </div>
-                <div class="qty-stepper">
-                  <button type="button" class="stepper-btn minus" data-item="${i}" data-pi="${pi}">−</button>
-                  <span class="stepper-val" id="card-step-val-${i}-${pi}">${count}</span>
-                  <button type="button" class="stepper-btn plus" data-item="${i}" data-pi="${pi}">+</button>
-                </div>
-              </div>
-            `;
-          });
-          html += `</div>`;
+      switch (b.dataset.act) {
+        case 'mode':
+          setMode(i, b.dataset.mode);
+          break;
+        case 'toggle':
+          assignments[i][pi] = (assignments[i][pi] || 0) > 0 ? 0 : 1;
+          break;
+        case 'all':
+          participants.forEach((_, p) => { assignments[i][p] = 1; });
+          break;
+        case 'none':
+          participants.forEach((_, p) => { assignments[i][p] = 0; });
+          break;
+        case 'inc':
+          assignments[i][pi] = (assignments[i][pi] || 0) + 1;
+          break;
+        case 'dec':
+          assignments[i][pi] = Math.max(0, (assignments[i][pi] || 0) - 1);
+          break;
+        case 'unit': {
+          const sel = unitAssignments[i][u];
+          const k = sel.indexOf(pi);
+          if (k >= 0) sel.splice(k, 1);
+          else { sel.push(pi); sel.sort((x, y) => x - y); }
+          break;
         }
-
-        card.innerHTML = html;
-        container.appendChild(card);
-        updateCardAssignBadge(i);
-      });
-
-      // Eventos Chips (Partes iguales)
-      container.querySelectorAll('.person-chip-btn').forEach(chip => {
-        chip.addEventListener('click', () => {
-          vibrate();
-          const ii = parseInt(chip.dataset.item, 10);
-          const pi = parseInt(chip.dataset.pi, 10);
-          const isSelected = (assignments[ii][pi] || 0) > 0;
-          assignments[ii][pi] = isSelected ? 0 : 1;
-          chip.classList.toggle('selected', !isSelected);
-          chip.querySelector('.chip-check-icon').textContent = !isSelected ? '✓' : '+';
-          updateCardAssignBadge(ii);
-        });
-      });
-
-      // Eventos "Todos" / "Nadie"
-      container.querySelectorAll('.btn-quick-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          vibrate();
-          const ii = parseInt(btn.dataset.item, 10);
-          const action = btn.dataset.action;
-          participants.forEach((_, pi) => {
-            assignments[ii][pi] = action === 'all' ? 1 : 0;
-          });
-          const card = $(`card-item-${ii}`);
-          card.querySelectorAll('.person-chip-btn').forEach(chip => {
-            const isAll = action === 'all';
-            chip.classList.toggle('selected', isAll);
-            chip.querySelector('.chip-check-icon').textContent = isAll ? '✓' : '+';
-          });
-          updateCardAssignBadge(ii);
-        });
-      });
-
-      // Eventos Steppers en Tarjetas (Unidades)
-      container.querySelectorAll('.stepper-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          vibrate();
-          const ii = parseInt(btn.dataset.item, 10);
-          const pi = parseInt(btn.dataset.pi, 10);
-          const isPlus = btn.classList.contains('plus');
-          let current = assignments[ii][pi] || 0;
-          current = isPlus ? current + 1 : Math.max(0, current - 1);
-          assignments[ii][pi] = current;
-          const valEl = $(`card-step-val-${ii}-${pi}`);
-          if (valEl) valEl.textContent = current;
-          updateCardAssignBadge(ii);
-        });
-      });
-
-      // Eventos Alternar Modo en Tarjetas
-      container.querySelectorAll('.btn-mode-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          vibrate();
-          const ii = parseInt(btn.dataset.item, 10);
-          const currentMode = itemModes[ii] || 'units';
-          itemModes[ii] = currentMode === 'equal' ? 'units' : 'equal';
-
-          if (itemModes[ii] === 'equal') {
-            let hasAny = participants.some((_, pi) => (assignments[ii][pi] || 0) > 0);
-            participants.forEach((_, pi) => {
-              assignments[ii][pi] = hasAny ? ((assignments[ii][pi] || 0) > 0 ? 1 : 0) : 1;
-            });
-          } else {
-            participants.forEach((_, pi) => {
-              assignments[ii][pi] = Math.max(0, assignments[ii][pi] || 0);
-            });
-          }
-          buildCardsView();
-        });
-      });
-    }
-
-    function updateCardAssignBadge(i) {
-      const pill = $(`card-status-pill-${i}`);
-      if (!pill) return;
-      const itQty = items[i]?.qty || 1;
-      const mode = itemModes[i] || (itQty === 1 ? 'equal' : 'units');
-      const itPrice = parseFloat(items[i]?.price) || 0;
-
-      pill.className = 'assign-status-pill';
-
-      if (mode === 'equal') {
-        let totalChecked = 0;
-        participants.forEach((_, pi) => {
-          if ((assignments[i]?.[pi] || 0) > 0) totalChecked++;
-        });
-
-        if (totalChecked > 0) {
-          pill.classList.add('status-ok');
-          const share = itPrice / totalChecked;
-          pill.textContent = `✓ ${totalChecked} pers. (${fmt(share)} c/u)`;
-        } else {
-          pill.classList.add('status-err');
-          pill.textContent = `Sin asignar`;
-        }
-      } else {
-        let totalAssigned = 0;
-        participants.forEach((_, pi) => {
-          totalAssigned += (assignments[i]?.[pi] || 0);
-        });
-
-        if (totalAssigned === itQty) {
-          pill.classList.add('status-ok');
-          pill.textContent = `✓ ${totalAssigned}/${itQty} asignadas`;
-        } else if (totalAssigned < itQty) {
-          pill.classList.add('status-warn');
-          pill.textContent = `${totalAssigned}/${itQty} (faltan ${itQty - totalAssigned})`;
-        } else {
-          pill.classList.add('status-err');
-          pill.textContent = `⚠️ ${totalAssigned}/${itQty} (+${totalAssigned - itQty})`;
-        }
-      }
-    }
-
-    // ─── VISTA TABLA (Cuadrícula Clásica) ────────────────────────────────────
-    function buildTableView() {
-      const table = $('assign-table');
-      table.innerHTML = '';
-
-      // Header row
-      const thead = document.createElement('thead');
-      let thRow = '<tr><th class="col-item">Artículo y Modo</th><th class="col-price">Precio</th>';
-      participants.forEach((p, pi) => {
-        thRow += `<th class="center">${escHtml(p.name)}</th>`;
-      });
-      thRow += '</tr>';
-      thead.innerHTML = thRow;
-      table.appendChild(thead);
-
-      const tbody = document.createElement('tbody');
-
-      // Select-all row
-      const selAllRow = document.createElement('tr');
-      selAllRow.className = 'select-all-row';
-      let selAllHtml = `<td colspan="2">Seleccionar todo para:</td>`;
-      participants.forEach((p, pi) => {
-        selAllHtml += `<td class="check-cell">
-          <input type="checkbox" class="custom-cb sel-all-cb" data-pi="${pi}" checked title="Alternar todo para ${escHtml(p.name)}" />
-        </td>`;
-      });
-      selAllRow.innerHTML = selAllHtml;
-      tbody.appendChild(selAllRow);
-
-      // Item rows
-      items.forEach((it, i) => {
-        const tr = document.createElement('tr');
-        const itQty = Math.max(1, parseInt(it.qty, 10) || 1);
-        const unitPrice = (parseFloat(it.price) || 0) / itQty;
-        const mode = itemModes[i];
-
-        let itemColHtml = `
-          <td class="col-item">
-            <div class="item-title-text">${escHtml(it.name)}</div>
-            <div class="item-meta-bar">
-              <span class="badge-units">${itQty} ${itQty > 1 ? 'uds.' : 'ud.'} (${fmt(unitPrice)} c/u)</span>
-              ${itQty > 1 ? `
-                <button type="button" class="btn-mode-toggle ${mode === 'equal' ? 'mode-equal' : 'mode-units'}" data-item="${i}" title="Cambiar modo: a partes iguales o por unidades">
-                  ${mode === 'equal' ? '👥 Partes iguales' : '🔢 Por unidades'}
-                </button>
-              ` : ''}
-            </div>
-            <div class="assign-status-pill" id="table-status-pill-${i}"></div>
-          </td>
-          <td class="col-price">${fmt(it.price)}</td>
-        `;
-
-        participants.forEach((_, pi) => {
-          if (mode === 'equal') {
-            const isChecked = (assignments[i][pi] || 0) > 0;
-            itemColHtml += `
-              <td class="check-cell">
-                <input type="checkbox" class="custom-cb item-cb" data-item="${i}" data-pi="${pi}" ${isChecked ? 'checked' : ''} />
-              </td>
-            `;
-          } else {
-            const count = assignments[i][pi] || 0;
-            itemColHtml += `
-              <td class="check-cell">
-                <div class="qty-stepper">
-                  <button type="button" class="stepper-btn minus" data-item="${i}" data-pi="${pi}">−</button>
-                  <span class="stepper-val" id="table-step-val-${i}-${pi}">${count}</span>
-                  <button type="button" class="stepper-btn plus" data-item="${i}" data-pi="${pi}">+</button>
-                </div>
-              </td>
-            `;
-          }
-        });
-
-        tr.innerHTML = itemColHtml;
-        tbody.appendChild(tr);
-      });
-
-      table.appendChild(tbody);
-
-      items.forEach((_, i) => updateTableAssignBadge(i));
-
-      table.querySelectorAll('.btn-mode-toggle').forEach(btn => {
-        btn.addEventListener('click', () => {
-          vibrate();
-          const ii = parseInt(btn.dataset.item, 10);
-          const currentMode = itemModes[ii] || 'units';
-          itemModes[ii] = currentMode === 'equal' ? 'units' : 'equal';
-
-          if (itemModes[ii] === 'equal') {
-            let hasAny = participants.some((_, pi) => (assignments[ii][pi] || 0) > 0);
-            participants.forEach((_, pi) => {
-              assignments[ii][pi] = hasAny ? ((assignments[ii][pi] || 0) > 0 ? 1 : 0) : 1;
-            });
-          } else {
-            participants.forEach((_, pi) => {
-              assignments[ii][pi] = Math.max(0, assignments[ii][pi] || 0);
-            });
-          }
+        case 'copyprev':
+          unitAssignments[i][u] = [...unitAssignments[i][u - 1]];
+          break;
+        case 'colall': {
+          const on = b.checked;
+          items.forEach((_, k) => { if (modeOf(k) === 'equal') assignments[k][pi] = on ? 1 : 0; });
           buildTableView();
-        });
-      });
-
-      table.querySelectorAll('.item-cb').forEach(cb => {
-        cb.addEventListener('change', () => {
-          vibrate();
-          const ii = parseInt(cb.dataset.item, 10);
-          const pi = parseInt(cb.dataset.pi, 10);
-          assignments[ii][pi] = cb.checked ? 1 : 0;
-          updateTableAssignBadge(ii);
-        });
-      });
-
-      table.querySelectorAll('.stepper-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          vibrate();
-          const ii = parseInt(btn.dataset.item, 10);
-          const pi = parseInt(btn.dataset.pi, 10);
-          const isPlus = btn.classList.contains('plus');
-          let current = assignments[ii][pi] || 0;
-          current = isPlus ? current + 1 : Math.max(0, current - 1);
-          assignments[ii][pi] = current;
-          $(`table-step-val-${ii}-${pi}`).textContent = current;
-          updateTableAssignBadge(ii);
-        });
-      });
-
-      table.querySelectorAll('.sel-all-cb').forEach(cb => {
-        cb.addEventListener('change', () => {
-          vibrate();
-          const pi = parseInt(cb.dataset.pi, 10);
-          table.querySelectorAll(`.item-cb[data-pi="${pi}"]`).forEach(itemCb => {
-            itemCb.checked = cb.checked;
-            const ii = parseInt(itemCb.dataset.item, 10);
-            assignments[ii][pi] = cb.checked ? 1 : 0;
-            updateTableAssignBadge(ii);
-          });
-        });
-      });
-    }
-
-    function updateTableAssignBadge(i) {
-      const pill = $(`table-status-pill-${i}`);
-      if (!pill) return;
-      const itQty = items[i]?.qty || 1;
-      const mode = itemModes[i] || (itQty === 1 ? 'equal' : 'units');
-      const itPrice = parseFloat(items[i]?.price) || 0;
-
-      pill.className = 'assign-status-pill';
-
-      if (mode === 'equal') {
-        let totalChecked = 0;
-        participants.forEach((_, pi) => {
-          if ((assignments[i]?.[pi] || 0) > 0) totalChecked++;
-        });
-
-        if (totalChecked > 0) {
-          pill.classList.add('status-ok');
-          const share = itPrice / totalChecked;
-          pill.textContent = `✓ ${itQty > 1 ? itQty + ' u. entre ' : ''}${totalChecked} pers. (${fmt(share)} c/u)`;
-        } else {
-          pill.classList.add('status-err');
-          pill.textContent = `Sin asignar`;
-        }
-      } else {
-        let totalAssigned = 0;
-        participants.forEach((_, pi) => {
-          totalAssigned += (assignments[i]?.[pi] || 0);
-        });
-
-        if (totalAssigned === itQty) {
-          pill.classList.add('status-ok');
-          pill.textContent = `✓ ${totalAssigned}/${itQty} asignadas`;
-        } else if (totalAssigned < itQty) {
-          pill.classList.add('status-warn');
-          pill.textContent = `${totalAssigned}/${itQty} (faltan ${itQty - totalAssigned})`;
-        } else {
-          pill.classList.add('status-err');
-          pill.textContent = `⚠️ ${totalAssigned}/${itQty} (+${totalAssigned - itQty})`;
+          return;
         }
       }
+      refreshAssignItem(i);
     }
 
-    $('btn-back-2').addEventListener('click', () => { vibrate(); showStep(2); });
+    $('assign-cards-wrap').addEventListener('click', onAssignAction);
+    $('assign-table').addEventListener('click', onAssignAction);
 
     $('btn-to-summary').addEventListener('click', () => {
       vibrate();
       clearError('assign-error');
-      buildSummary();
-      showStep(4);
+      goTo(4);
     });
 
-    // ─── STEP 4: Summary & WhatsApp Sharing ──────────────────────────────────
+    // ─── STEP 4: Resumen ─────────────────────────────────────────────────────
+    function fracLabel(f) {
+      const r = Math.round(f * 100) / 100;
+      const whole = Math.floor(r + 1e-9);
+      const rem = r - whole;
+      if (rem < 0.005) return String(whole);
+      const map = [[0.5, '½'], [0.33, '⅓'], [0.67, '⅔'], [0.25, '¼'], [0.75, '¾'], [0.2, '⅕'], [0.4, '⅖'], [0.6, '⅗'], [0.8, '⅘'], [0.17, '⅙'], [0.83, '⅚']];
+      const m = map.find(([v]) => Math.abs(v - rem) < 0.006);
+      if (m) return (whole ? whole : '') + m[1];
+      return r.toFixed(2).replace('.', ',');
+    }
+
+    function computeSplit() {
+      const per = participants.map(() => ({ total: 0, lines: [] }));
+      items.forEach((it, i) => {
+        const q = qtyOf(it);
+        const price = priceOf(it);
+        const unit = price / q;
+        const mode = modeOf(i);
+        const a = assignments[i] || {};
+
+        if (mode === 'equal') {
+          const who = participants.map((_, p) => p).filter(p => (a[p] || 0) > 0);
+          if (!who.length) return;
+          const share = price / who.length;
+          const note = who.length > 1 ? (q > 1 ? `${q} uds ÷ ${who.length}` : `÷ ${who.length}`) : (q > 1 ? `${q} uds` : '');
+          who.forEach(p => {
+            per[p].total += share;
+            per[p].lines.push({ name: it.name, note, amount: share });
+          });
+        } else if (mode === 'units') {
+          const tot = participants.reduce((s, _, p) => s + (Number(a[p]) || 0), 0);
+          if (!tot) return;
+          participants.forEach((_, p) => {
+            const c = Number(a[p]) || 0;
+            if (c <= 0) return;
+            const amount = tot === q ? c * unit : (c / tot) * price;
+            per[p].total += amount;
+            per[p].lines.push({ name: it.name, note: `${c} de ${tot === q ? q : tot} uds`, amount });
+          });
+        } else {
+          const frac = participants.map(() => 0);
+          (unitAssignments[i] || []).forEach(sel => {
+            sel.forEach(p => { if (p < frac.length) frac[p] += 1 / sel.length; });
+          });
+          frac.forEach((f, p) => {
+            if (f <= 0) return;
+            const amount = f * unit;
+            per[p].total += amount;
+            per[p].lines.push({ name: it.name, note: `${fracLabel(f)} ud${f > 1 ? 's' : ''} de ${q}`, amount });
+          });
+        }
+      });
+      return per;
+    }
+
     let lastSummaryText = '';
 
     function buildSummary() {
+      const per = computeSplit();
+      const grand = items.reduce((s, it) => s + priceOf(it), 0);
+      const assigned = per.reduce((s, x) => s + x.total, 0);
+      const unassigned = grand - assigned;
+
       const grid = $('summary-grid');
       grid.innerHTML = '';
-
-      const personItems = participants.map(() => []);
-      const personTotals = participants.map(() => 0);
-
-      items.forEach((it, i) => {
-        const itQty = Math.max(1, parseInt(it.qty, 10) || 1);
-        const itemPrice = parseFloat(it.price) || 0;
-        const mode = itemModes[i] || (itQty === 1 ? 'equal' : 'units');
-        const itemAssignments = assignments[i] || {};
-
-        if (mode === 'equal') {
-          // Equal split among checked people
-          let totalChecked = 0;
-          participants.forEach((_, pi) => {
-            if ((itemAssignments[pi] || 0) > 0) totalChecked++;
-          });
-          if (totalChecked === 0) return;
-
-          const sharePrice = itemPrice / totalChecked;
-          const descSuffix = totalChecked > 1
-            ? (itQty > 1 ? ` (${itQty} uds. ÷ ${totalChecked} pers.)` : ` (÷${totalChecked} pers.)`)
-            : '';
-
-          participants.forEach((_, pi) => {
-            if ((itemAssignments[pi] || 0) > 0) {
-              personTotals[pi] += sharePrice;
-              personItems[pi].push({
-                name: it.name,
-                price: sharePrice,
-                descSuffix: descSuffix
-              });
-            }
-          });
-        } else {
-          // Units stepper mode
-          const unitPrice = itemPrice / itQty;
-          let totalAssigned = 0;
-          participants.forEach((_, pi) => {
-            totalAssigned += Number(itemAssignments[pi]) || 0;
-          });
-          if (totalAssigned === 0) return;
-
-          participants.forEach((_, pi) => {
-            const userCount = Number(itemAssignments[pi]) || 0;
-            if (userCount <= 0) return;
-
-            let sharePrice = 0;
-            let descSuffix = '';
-
-            if (totalAssigned === itQty) {
-              sharePrice = userCount * unitPrice;
-              descSuffix = ` (${userCount} de ${itQty} u. × ${fmt(unitPrice)})`;
-            } else {
-              sharePrice = (userCount / totalAssigned) * itemPrice;
-              descSuffix = ` (${userCount} u. de ${totalAssigned})`;
-            }
-
-            personTotals[pi] += sharePrice;
-            personItems[pi].push({
-              name: it.name,
-              price: sharePrice,
-              descSuffix: descSuffix
-            });
-          });
-        }
-      });
-
-      let grandTotal = items.reduce((s, it) => s + (parseFloat(it.price) || 0), 0);
-
-      // Render cards
       participants.forEach((p, pi) => {
-        const total = personTotals[pi];
         const card = document.createElement('div');
         card.className = 'person-card';
+        const lines = per[pi].lines.length
+          ? per[pi].lines.map(l => `
+              <div class="line">
+                <span class="nm">${escHtml(l.name)}${l.note ? ` <small>(${escHtml(l.note)})</small>` : ''}</span>
+                <span class="dots"></span>
+                <span class="amt">${fmt(l.amount)}</span>
+              </div>`).join('')
+          : '<div class="line"><span class="nm" style="color:var(--muted)">Nada asignado</span></div>';
 
-        const header = document.createElement('div');
-        header.className = 'person-card-header';
-        header.innerHTML = `
-          <div class="person-name">
-            <div class="p-badge ${COLORS[pi % COLORS.length]}">${INITIALS(p.name)}</div>
-            ${escHtml(p.name)}
+        card.innerHTML = `
+          <div class="person-card-header">
+            <div class="person-name"><span class="p-badge ${COLORS[pi % COLORS.length]}">${escHtml(INITIALS(p.name))}</span>${escHtml(p.name)}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span class="person-total">${fmt(per[pi].total)}</span>${CHEVRON}
+            </div>
           </div>
-          <div style="display:flex;align-items:center;gap:12px">
-            <span class="person-total">${fmt(total)}</span>
-            <span class="chevron" id="chev-${pi}">▼</span>
-          </div>
-        `;
+          <div class="person-items">${lines}</div>`;
 
-        const itemsDiv = document.createElement('div');
-        itemsDiv.className = 'person-items';
-        itemsDiv.id = `pitems-${pi}`;
-
-        if (personItems[pi].length === 0) {
-          itemsDiv.innerHTML = `<div class="person-item-row" style="color:var(--muted)">Sin artículos asignados</div>`;
-        } else {
-          personItems[pi].forEach(row => {
-            const el = document.createElement('div');
-            el.className = 'person-item-row';
-            el.innerHTML = `
-              <span class="person-item-name">${escHtml(row.name)}${escHtml(row.descSuffix)}</span>
-              <span class="person-item-price">${fmt(row.price)}</span>
-            `;
-            itemsDiv.appendChild(el);
-          });
-        }
-
-        header.addEventListener('click', () => {
+        card.querySelector('.person-card-header').addEventListener('click', () => {
           vibrate();
-          itemsDiv.classList.toggle('open');
-          $(`chev-${pi}`).classList.toggle('open');
+          card.querySelector('.person-items').classList.toggle('open');
+          card.querySelector('.chevron').classList.toggle('open');
         });
-
-        card.append(header, itemsDiv);
         grid.appendChild(card);
       });
 
-      $('grand-total-amount').textContent = fmt(grandTotal);
+      const un = $('unassigned-line');
+      if (unassigned > 0.005) {
+        un.textContent = `Sin repartir: ${fmt(unassigned)}. Vuelve atrás para asignarlo.`;
+        un.style.display = 'block';
+      } else {
+        un.style.display = 'none';
+      }
 
-      // Generate formatted summary text for WhatsApp and sharing
-      let text = `🧾 *DESGLOSE DEL TICKET*\nTotal: ${fmt(grandTotal)}\n`;
-      text += `──────────────────────\n`;
+      $('grand-total-amount').textContent = fmt(grand);
+
+      let t = `*Cuenta* · total ${fmt(grand)}\n`;
       participants.forEach((p, pi) => {
-        text += `\n👤 *${p.name}*: ${fmt(personTotals[pi])}\n`;
-        personItems[pi].forEach(row => {
-          text += `  • ${row.name}${row.descSuffix}: ${fmt(row.price)}\n`;
+        t += `\n*${p.name}*: ${fmt(per[pi].total)}\n`;
+        per[pi].lines.forEach(l => {
+          t += `  · ${l.name}${l.note ? ` (${l.note})` : ''}: ${fmt(l.amount)}\n`;
         });
       });
-      text += `\n──────────────────────\nDividido con Ticket Splitter 📱`;
-      lastSummaryText = text;
+      if (unassigned > 0.005) t += `\nSin repartir: ${fmt(unassigned)}\n`;
+      lastSummaryText = t;
     }
 
     $('btn-share-whatsapp').addEventListener('click', () => {
       vibrate();
-      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(lastSummaryText)}`;
-      window.open(url, '_blank');
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(lastSummaryText)}`, '_blank');
     });
 
     $('btn-share-native').addEventListener('click', async () => {
       vibrate();
       if (navigator.share) {
-        try {
-          await navigator.share({
-            title: 'Desglose del Ticket',
-            text: lastSummaryText
-          });
-        } catch (e) {}
+        try { await navigator.share({ title: 'Reparto del ticket', text: lastSummaryText }); } catch (e) {}
       } else {
-        await navigator.clipboard.writeText(lastSummaryText);
-        alert('¡Resumen copiado al portapapeles!');
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          showToast('Resumen copiado');
+        } catch (e) {
+          showToast('No se pudo copiar');
+        }
       }
     });
 
-    $('btn-back-3').addEventListener('click', () => { vibrate(); showStep(3); });
-
-    // Botón Empezar de Nuevo con confirmación modal
     $('btn-restart').addEventListener('click', () => {
       vibrate();
       showConfirmModal({
-        icon: '🔄',
-        title: '¿Empezar una nueva cuenta?',
-        desc: 'Se descartarán todos los artículos, participantes y el desglose actual para iniciar una cuenta desde cero.',
-        confirmText: 'Sí, empezar de nuevo',
+        title: '¿Nueva cuenta?',
+        desc: 'Se borran los artículos, las personas y el reparto de este ticket.',
+        confirmText: 'Empezar de nuevo',
         onConfirm: () => {
-          items = [];
-          participants = [];
-          assignments = {};
-          itemModes = {};
+          resetTicketState();
+          clearCache();
           imageBase64 = '';
           imageMime = 'image/jpeg';
+          pendingThumb = '';
           previewWrap.style.display = 'none';
           previewImg.src = '';
           cameraInput.value = '';
           galleryInput.value = '';
           btnAnalyze.disabled = true;
-          showStep(0);
+          $('fallback-notice-banner').style.display = 'none';
+          if (currentStep > 0) {
+            navBypass = true;
+            history.go(-currentStep);
+          } else {
+            renderStep(0);
+          }
         }
       });
     });
 
-    // ─── Util ────────────────────────────────────────────────────────────────
-    function escHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+    // ─── Arranque ────────────────────────────────────────────────────────────
+    (function init() {
+      const st = history.state;
+      if (st && typeof st.step === 'number' && st.step > 0) {
+        // Recarga a mitad de un ticket: retomar donde estaba
+        const c = readCache();
+        if (c) {
+          loadCache(c);
+          let target = st.step;
+          if (target >= 3 && !participants.length) target = 2;
+          currentStep = st.step;
+          if (target !== st.step) {
+            navBypass = true;
+            history.go(target - st.step);
+          } else {
+            renderStep(target);
+          }
+          return;
+        }
+        navBypass = true;
+        currentStep = 0;
+        renderStep(0);
+        history.go(-st.step);
+        return;
+      }
+      if (!st || st.guard) {
+        history.replaceState({ guard: true }, '');
+        history.pushState({ step: 0 }, '');
+      }
+      currentStep = 0;
+      renderStep(0);
+    })();
   </script>
 </body>
 

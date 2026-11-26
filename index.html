@@ -11,6 +11,17 @@
   <meta name="theme-color" content="#ebe6da" />
   <title>Ticket Splitter</title>
 
+  <script>
+    // Aplica el tema antes de pintar para evitar parpadeo. Preferencia: 'auto' | 'light' | 'dark'
+    (function () {
+      var pref = 'auto';
+      try { pref = localStorage.getItem('theme_pref') || 'auto'; } catch (e) {}
+      var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#151411' : '#ebe6da');
+    })();
+  </script>
+
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon-192.png?v=2" />
   <link rel="icon" type="image/png" href="icon-192.png?v=2" />
@@ -37,9 +48,56 @@
       --accent: #c8402a;
       --ok: #2f7d4f;
       --warn: #a86b12;
+      --err-bg: #fbece7;
+      --err-fg: #8a2a1a;
+      --note-bg: #faf1df;
+      --note-fg: #6b4a10;
+      --wa: #1f7a4d;
+      --shadow: rgba(60, 50, 30, 0.14);
+      --shadow-2: rgba(60, 50, 30, 0.08);
+      --overlay: rgba(30, 25, 15, 0.45);
+      --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      --p0: #3b5b7a;
+      --p1: #5d6b2f;
+      --p2: #a4462a;
+      --p3: #6b3f6e;
+      --p4: #2f6f6a;
+      --p5: #9a6a12;
+      color-scheme: light;
       --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --r: 4px;
+    }
+
+    /* Modo oscuro: papel carbón, tinta clara */
+    :root[data-theme="dark"] {
+      --bg: #151411;
+      --paper: #22201c;
+      --paper-2: #2b2924;
+      --ink: #ede7da;
+      --ink-2: #cfc8b8;
+      --muted: #938c7d;
+      --rule: #36332d;
+      --rule-strong: #4d4940;
+      --accent: #e5684f;
+      --ok: #66b98a;
+      --warn: #d6a043;
+      --err-bg: #3a1f19;
+      --err-fg: #f2b3a5;
+      --note-bg: #362b17;
+      --note-fg: #ecca8a;
+      --wa: #23885a;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --shadow-2: rgba(0, 0, 0, 0.35);
+      --overlay: rgba(0, 0, 0, 0.6);
+      --select-arrow: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ede7da' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      --p0: #8fb0d1;
+      --p1: #b3c27a;
+      --p2: #e9937a;
+      --p3: #c79bd0;
+      --p4: #7cc4bd;
+      --p5: #e0b55e;
+      color-scheme: dark;
     }
 
     html { background: var(--bg); }
@@ -113,6 +171,10 @@
 
     .settings-dot.configured { display: none; }
 
+    .theme-sun { display: none; }
+    [data-theme="dark"] .theme-sun { display: block; }
+    [data-theme="dark"] .theme-moon { display: none; }
+
     /* ── Step indicator ── */
     .steps {
       width: 100%;
@@ -150,7 +212,7 @@
     .sheet {
       width: 100%;
       max-width: 560px;
-      filter: drop-shadow(0 1px 1px rgba(60, 50, 30, 0.14)) drop-shadow(0 8px 16px rgba(60, 50, 30, 0.08));
+      filter: drop-shadow(0 1px 1px var(--shadow)) drop-shadow(0 8px 16px var(--shadow-2));
     }
 
     .card {
@@ -338,7 +400,7 @@
       appearance: none;
       cursor: pointer;
       padding-right: 34px;
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-image: var(--select-arrow);
       background-repeat: no-repeat;
       background-position: right 10px center;
       background-size: 16px;
@@ -395,7 +457,7 @@
     .btn-ghost:hover { border-color: var(--ink); }
     .btn-ghost:active { background: var(--paper-2); }
 
-    .btn-whatsapp { background: #1f7a4d; color: #fff; }
+    .btn-whatsapp { background: var(--wa); color: #fff; }
     .btn-whatsapp:active { opacity: 0.88; }
 
     .btn-danger { background: var(--accent); color: #fff; }
@@ -553,8 +615,8 @@
       margin-top: 14px;
       padding: 10px 12px;
       border-left: 3px solid var(--accent);
-      background: #fbece7;
-      color: #8a2a1a;
+      background: var(--err-bg);
+      color: var(--err-fg);
       font-size: 0.86rem;
     }
 
@@ -563,8 +625,8 @@
       margin-bottom: 14px;
       padding: 10px 12px;
       border-left: 3px solid var(--warn);
-      background: #faf1df;
-      color: #6b4a10;
+      background: var(--note-bg);
+      color: var(--note-fg);
       font-size: 0.84rem;
     }
 
@@ -590,12 +652,12 @@
 
     .p-badge.mini { width: 22px; height: 22px; font-size: 0.6rem; border-width: 1px; }
 
-    .c0 { color: #3b5b7a; }
-    .c1 { color: #5d6b2f; }
-    .c2 { color: #a4462a; }
-    .c3 { color: #6b3f6e; }
-    .c4 { color: #2f6f6a; }
-    .c5 { color: #9a6a12; }
+    .c0 { color: var(--p0); }
+    .c1 { color: var(--p1); }
+    .c2 { color: var(--p2); }
+    .c3 { color: var(--p3); }
+    .c4 { color: var(--p4); }
+    .c5 { color: var(--p5); }
 
     .frequent-p-wrap { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--rule-strong); }
 
@@ -898,7 +960,7 @@
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: rgba(30, 25, 15, 0.45);
+      background: var(--overlay);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -914,7 +976,7 @@
       background: var(--paper);
       border-radius: var(--r);
       padding: 22px 20px 20px;
-      box-shadow: 0 12px 30px rgba(30, 25, 15, 0.25);
+      box-shadow: 0 12px 30px var(--shadow);
     }
 
     .modal-card.wide { max-width: 460px; }
@@ -975,10 +1037,16 @@
       <h1>Ticket Splitter</h1>
       <p>Divide la cuenta sin líos</p>
     </div>
+    <div style="display:flex; gap:8px;">
+    <button type="button" class="icon-btn" id="btn-theme" aria-label="Cambiar tema">
+      <svg class="ic theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+      <svg class="ic theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
+    </button>
     <button type="button" class="icon-btn" id="btn-open-settings" aria-label="Ajustes">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></svg>
       <span class="settings-dot" id="settings-badge"></span>
     </button>
+    </div>
   </header>
 
   <nav class="steps" id="steps" aria-label="Pasos">
@@ -1224,6 +1292,13 @@
           <p class="hint">Se usa si se agotan todas las cuotas de la clave principal.</p>
         </div>
       </details>
+
+      <label class="field-label" style="margin-top:0;">Tema</label>
+      <div class="seg" id="theme-seg" role="group" aria-label="Tema" style="margin-bottom:20px;">
+        <button type="button" data-theme-pref="auto">Automático</button>
+        <button type="button" data-theme-pref="light">Claro</button>
+        <button type="button" data-theme-pref="dark">Oscuro</button>
+      </div>
 
       <button type="button" class="btn btn-primary btn-block" id="btn-save-settings">Guardar</button>
     </div>
@@ -1659,6 +1734,43 @@
       $('settings-badge').className = key ? 'settings-dot configured' : 'settings-dot';
     }
     updateSettingsStatusUI();
+
+    // ─── Tema claro / oscuro ─────────────────────────────────────────────────
+    const darkQuery = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function getThemePref() {
+      try { return localStorage.getItem('theme_pref') || 'auto'; } catch (e) { return 'auto'; }
+    }
+
+    function applyTheme() {
+      const pref = getThemePref();
+      const dark = pref === 'dark' || (pref === 'auto' && darkQuery && darkQuery.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#151411' : '#ebe6da');
+      document.querySelectorAll('#theme-seg button').forEach(b => b.classList.toggle('on', b.dataset.themePref === pref));
+    }
+
+    function setThemePref(pref) {
+      try { localStorage.setItem('theme_pref', pref); } catch (e) {}
+      applyTheme();
+    }
+
+    $('btn-theme').addEventListener('click', () => {
+      vibrate();
+      setThemePref(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    document.querySelectorAll('#theme-seg button').forEach(b => {
+      b.addEventListener('click', () => { vibrate(); setThemePref(b.dataset.themePref); });
+    });
+
+    if (darkQuery) {
+      const onSystemChange = () => { if (getThemePref() === 'auto') applyTheme(); };
+      if (darkQuery.addEventListener) darkQuery.addEventListener('change', onSystemChange);
+      else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
+    }
+
+    applyTheme();
 
     function quotaKey(modelId, key) {
       return 'quota_exhausted_' + modelId + (key ? '_' + key.slice(-6) : '');
